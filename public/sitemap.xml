@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://elysium.lk/</loc>
+    <lastmod>2026-05-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://elysium.lk/dnex-vitamin-d3-k2-lifestyle.webp</image:loc>
+      <image:title>D-NEX Vitamin D-3 and K-2 Health Supplement</image:title>
+      <image:caption>
+        D-NEX Vitamin D-3 and K-2 supplement bottle and box from Elysium Global Holding in Sri Lanka.
+      </image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://elysium.lk/logo.png</image:loc>
+      <image:title>Elysium Global Holding Logo</image:title>
+      <image:caption>
+        Official logo of Elysium Global Holding, a Sri Lankan company involved in pharmaceuticals, skincare, health supplements, and specialty goods.
+      </image:caption>
+    </image:image>
+  </url>
+</urlset>
