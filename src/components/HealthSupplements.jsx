@@ -26,7 +26,7 @@ function HealthSupplements() {
   ];
 
   return (
-    <section id="health-supplements" className="relative scroll-mt-28 overflow-hidden bg-white py-20">
+    <section id="health-supplements" className="-mt-20 relative scroll-mt-28 overflow-hidden bg-white py-20">
       <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-orange-50 to-white" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
