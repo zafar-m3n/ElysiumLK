@@ -28,7 +28,6 @@ if (!base) {
 
 const pages = [
   "/",
-  "/brands",
   "/products/d-nex-vitamin-d3-k2",
   "/services",
   "/cosrx-success-story",

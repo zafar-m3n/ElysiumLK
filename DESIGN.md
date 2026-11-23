@@ -1,36 +1,43 @@
-# Elysium: "Maison"
+# Elysium: "Facets"
 
-The design world for elysium.lk. Elysium is presented the way a luxury house presents itself: calm, confident and generous with space, with the logo orange as its house colour. The concept lives in the design and never in the copy. Text says plainly who Elysium is and what it does.
+The design grows out of Elysium's own logo: an orange hexagon in which E, H and G are drawn as the faces of a cube. The site uses that geometry (the hexagon, the three cube faces, and the 30° isometric angle) as a quiet system. The concept stays in the design, never in the copy.
 
 ## Principles
-1. **Light and airy.** White and pearl surfaces, wide margins, and few things per screen.
-2. **Orange is the house colour.** It shows up as whole orange chapters, a hairline under the navbar, numerals, links and hover states. Body text on orange is set in ink; only large type is set in white.
-3. **Typography carries the luxury.** Bodoni Moda (a high-contrast Didone) is set large for headings; Manrope is used for reading. Sentence case only, with no all-caps labels and no eyebrows.
-4. **Cinematic, not busy.**
-   - The home page opens with the "aperture": the hero photo starts as a framed picture and opens to full width as you scroll.
-   - Photos elsewhere unveil from a clipped edge when they enter the screen.
-   - Everything is fully visible without JavaScript or with reduced motion.
-5. **Six photos, used like a magazine uses them.** Each photo appears large and deliberately, never as a thumbnail filler.
+1. **Readable first.** Outfit is the only typeface: a geometric sans, set firmly (600 for headings, 400 for text), with generous line height.
+2. **Three faces, three tones.** The logo gradient gives three oranges:
+   - **Amber:** a light face.
+   - **Orange:** the main face.
+   - **Ember:** a deep face.
+
+   Together they make the cube; on their own they mark actions, numbers and states.
+3. **Geometry stays subtle.** Photos sit in hexagon frames where the image allows it. Faint isometric lines sit behind a few sections, and section edges are sometimes cut at the isometric angle. Everything else is a calm white page.
+4. **One signature moment.** On Home, three faces fold together into the cube as you scroll, and each face then opens one part of the business. Photo reveals elsewhere are quiet. With reduced motion, everything is shown assembled.
+5. **Light, modern, structured.** White and mist surfaces, near-black ink, and a clear 12-column grid.
 
 ## Tokens
 | Token | Value | Use |
 |---|---|---|
-| white | `#ffffff` | main ground |
-| pearl | `#f3f2ef` | alternate ground |
-| ink | `#14161a` | text |
-| ink-soft | `#45494f` | secondary text |
-| mute | `#5c6066` | captions, meta |
-| hair | `#e2e1dc` | hairlines |
-| orange | `#ec5a24` | house colour: chapters, rules, marks |
-| orange-ink | `#c4441a` | orange text on white (5:1) |
-| orange-deep | `#a9380f` | hover on orange |
+| white | `#ffffff` | ground |
+| mist | `#f4f4f2` | alternate ground |
+| ink | `#1a1c20` | text, footer |
+| ink-soft | `#464a52` | secondary text |
+| mute | `#5b6068` | meta |
+| line | `#e3e3e0` | hairlines |
+| amber | `#f7931e` | light face |
+| orange | `#ef5a24` | main face, accents |
+| ember | `#c2391b` | deep face, filled buttons (white 5.4:1) |
+| orange-ink | `#c2411a` | orange text on white (5.2:1) |
 
-## Navbar: split editorial
-- **Utility line:** Colombo on the left; the two directors' phone numbers (with their details on hover or tap) on the right. It collapses once you scroll.
-- **Main bar:** links on the left (Brands, D-NEX, Services) and on the right (COSRX, Divisions, About), the logo centred, and a Contact button at the far right. It is transparent at the top of the page and turns into a slim white bar with an orange hairline on scroll.
-- **Brands panel:** opens from "Brands" and lists every brand, with a D-NEX feature.
-- **Phones:** the logo is centred with a "Menu" button that opens a full-screen white menu with large serif links and the directors' contacts.
+## Components
+- **CubeMark:** the three-face isometric cube as a small mark. A highlighted face shows the current page and section.
+- **HexFrame:** a pointy-top hexagon photo crop, with an offset outline behind it in orange.
+- **IsoGrid:** a faint 30°/150° line pattern.
+- **Facet edge:** a section top cut at the isometric angle.
 
-## Pages
-- **Home:** opening statement, aperture photo, introduction, brands, services, the D-NEX orange chapter, a COSRX spread, a partner invitation and the footer.
-- **Other pages:** each opens with a large title and introduction, followed by one cinematic photo, and keeps the same editorial rhythm. D-NEX and the partner invitation are orange chapters.
+## Navbar
+- **Bar:** a clean white bar with the logo on the left and links on the right (Brands, D-NEX, Services, COSRX story, Divisions, About).
+- **Contacts:** a "Directors" contact popover.
+- **Call to action:** a "Partner with us" button.
+- **Active page:** a small CubeMark beside the current link turns orange.
+- **Brands panel:** "Brands" opens a large panel with every logo and D-NEX.
+- **Phones:** a full-screen menu.

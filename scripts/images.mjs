@@ -25,7 +25,6 @@ const photos = ["home-hero", "operations", "texture-band", "colombo", "kbeauty-p
 // Link-preview images: 1200x630, cropped from a photo, with the logo on a white strip.
 const og = [
   { name: "home", from: "images/home-hero.webp", position: "left" },
-  { name: "brands", from: "images/kbeauty-products.webp", position: "centre" },
   { name: "d-nex", from: "dnex-vitamin-d3-k2-lifestyle.webp", position: "centre" },
   { name: "services", from: "images/operations.webp", position: "centre" },
   { name: "cosrx", from: "images/operations.webp", position: "top" },

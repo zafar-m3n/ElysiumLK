@@ -1,31 +1,35 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, Mail, Phone, X } from "lucide-react";
+import { ChevronDown, Mail, Phone, X } from "lucide-react";
 import { directors, navLeft, navRight, telHref } from "@/data/site";
 import { brands } from "@/data/content";
+import { CubeMark } from "./Cube";
 import dnexBottle from "@/assets/dnex-vitamin-d3-k2-bottle.webp";
+import { EmailText } from "@/components/EmailText";
+
+const links = [...navLeft, ...navRight];
 
 // Closes a popover on outside pointer-down or Escape.
-function useDismiss(open, setOpen, ref) {
+function useDismiss(open, close, ref) {
   useEffect(() => {
     if (!open) return;
-    const onDown = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onDown = (e) => ref.current && !ref.current.contains(e.target) && close();
+    const onKey = (e) => e.key === "Escape" && close();
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open, setOpen, ref]);
+  }, [open, close, ref]);
 }
 
-// Director quick contact in the utility line: name, phone and email on hover, focus or tap.
-function DirectorContact({ person }) {
+// "Directors" quick contact: both directors' phone and email, on hover, focus or tap.
+function Directors() {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const id = useId();
-  useDismiss(open, setOpen, ref);
+  useDismiss(open, () => setOpen(false), ref);
 
   return (
     <div
@@ -40,105 +44,127 @@ function DirectorContact({ person }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        onFocus={() => setOpen(true)}
-        className="flex items-center gap-2 py-1 text-[0.82rem] text-ink-soft transition-colors hover:text-ink aria-expanded:text-ink"
+        className="flex h-11 items-center gap-2 rounded-lg px-3 font-medium text-ink transition-colors hover:bg-mist aria-expanded:bg-mist"
       >
-        <span aria-hidden className="size-1.5 rounded-full bg-orange" />
-        <span>{person.name}</span>
-        <span className="tabular hidden xl:inline">{person.phone}</span>
+        <Phone aria-hidden size={17} strokeWidth={1.75} className="text-orange-ink" />
+        Directors
       </button>
       <div
         id={id}
         role="group"
-        aria-label={`${person.name} contact details`}
-        className={`absolute right-0 top-full z-[60] pt-2 transition-[opacity,translate] duration-300 ease-out ${
+        aria-label="Directors' contact details"
+        className={`absolute right-0 top-full z-[60] pt-2 transition-[opacity,translate] duration-200 ease-out ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="w-80 bg-white p-6 shadow-[0_24px_60px_-28px_rgba(20,22,26,0.45)] ring-1 ring-hair">
-          <p className="font-display text-3xl text-ink">{person.name}</p>
-          <p className="meta mt-1">{person.role}, Elysium Global Holding</p>
-          <ul className="mt-5 space-y-2 text-[0.95rem]">
-            <li>
-              <a href={telHref(person.phone)} className="flex items-center gap-3 text-ink-soft hover:text-orange-ink">
-                <Phone aria-hidden size={16} strokeWidth={1.5} className="text-orange-ink" />
-                <span className="tabular">{person.phone}</span>
+        <ul className="w-[22rem] divide-y divide-line rounded-xl bg-white p-2 shadow-[0_20px_50px_-24px_rgba(26,28,32,0.4)] ring-1 ring-line">
+          {directors.map((d) => (
+            <li key={d.id} className="p-4">
+              <p className="text-lg font-semibold text-ink">{d.name}</p>
+              <p className="meta">{d.role}, Elysium Global Holding</p>
+              <a href={telHref(d.phone)} className="mt-3 flex items-center gap-2.5 text-ink-soft hover:text-orange-ink">
+                <Phone aria-hidden size={16} strokeWidth={1.75} className="text-orange-ink" />
+                <span className="tabular">{d.phone}</span>
               </a>
-            </li>
-            <li>
               <a
-                href={`mailto:${person.email}`}
-                className="flex items-center gap-3 text-ink-soft [overflow-wrap:anywhere] hover:text-orange-ink"
+                href={`mailto:${d.email}`}
+                className="mt-1 flex items-center gap-2.5 text-ink-soft  hover:text-orange-ink"
               >
-                <Mail aria-hidden size={16} strokeWidth={1.5} className="shrink-0 text-orange-ink" />
-                {person.email}
+                <Mail aria-hidden size={16} strokeWidth={1.75} className="shrink-0 text-orange-ink" />
+                <EmailText email={d.email} />
               </a>
             </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
       </div>
     </div>
   );
 }
 
-const linkClass = ({ isActive }) =>
-  `group relative whitespace-nowrap py-2 text-[0.95rem] transition-colors ${
-    isActive ? "text-ink" : "text-ink-soft hover:text-ink"
-  }`;
-
 function NavItem({ item }) {
+  // Section links (e.g. "/#brands") are never shown as the current page.
+  if (item.to.includes("#")) {
+    return (
+      <Link
+        to={item.to}
+        className="group flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 font-medium text-ink-soft transition-colors hover:text-ink"
+      >
+        <CubeMark tone="line" className="size-3.5 shrink-0 text-line-strong opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        {item.label}
+      </Link>
+    );
+  }
   return (
-    <NavLink to={item.to} className={linkClass}>
+    <NavLink
+      to={item.to}
+      className={({ isActive }) =>
+        `group flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 font-medium transition-colors ${
+          isActive ? "text-ink" : "text-ink-soft hover:text-ink"
+        }`
+      }
+    >
       {({ isActive }) => (
         <>
-          {item.label}
-          <span
-            aria-hidden
-            className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-orange transition-transform duration-500 ease-[var(--ease-cine)] ${
-              isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+          <CubeMark
+            tone={isActive ? "full" : "line"}
+            className={`size-3.5 shrink-0 transition-opacity duration-300 ${
+              isActive ? "opacity-100" : "text-line-strong opacity-0 group-hover:opacity-100"
             }`}
           />
+          {item.label}
         </>
       )}
     </NavLink>
   );
 }
 
-// The brands panel that opens beneath the bar from "Brands".
+// Large panel under the bar: every brand logo plus D-NEX.
 function BrandsPanel({ open, id, onClose }) {
   return (
     <div
       id={id}
-      className={`absolute inset-x-0 top-full hidden border-y border-hair bg-white lg:block transition-[opacity,clip-path] duration-500 ease-[var(--ease-cine)] ${
-        open ? "visible opacity-100 [clip-path:inset(0_0_0_0)]" : "invisible opacity-0 [clip-path:inset(0_0_100%_0)]"
+      className={`absolute inset-x-0 top-full hidden border-b border-line bg-white shadow-[0_30px_60px_-40px_rgba(26,28,32,0.35)] transition-[opacity,translate] duration-300 ease-out xl:block ${
+        open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
       }`}
     >
-      <div className="container-x grid gap-10 py-12 lg:grid-cols-12">
-        <div className="lg:col-span-3">
-          <p className="font-display text-4xl text-ink">Our brands</p>
+      <div className="container-x grid grid-cols-12 gap-10 py-10">
+        <div className="col-span-3">
+          <p className="text-3xl font-semibold tracking-tight text-ink">Our brands</p>
           <p className="mt-3 text-ink-soft">Twelve international skincare brands, two of them exclusive to Elysium in Sri Lanka.</p>
-          <Link to="/brands" onClick={onClose} className="link mt-5 inline-block font-semibold">
-            All brands
+          <Link to="/#brands" onClick={onClose} className="link mt-5 inline-block">
+            See all brands
           </Link>
         </div>
-        <ul className="grid grid-cols-3 gap-x-8 gap-y-1 lg:col-span-6">
+        <ul className="col-span-6 grid grid-cols-4 gap-2">
           {brands.map((b) => (
-            <li key={b.name} className="flex items-baseline gap-2 border-b border-hair py-2.5">
-              <span className="font-display-text text-lg text-ink">{b.name}</span>
-              {b.exclusive && <span className="meta !text-orange-ink">Exclusive</span>}
+            <li key={b.name}>
+              <Link
+                to="/#brands"
+                onClick={onClose}
+                className="relative grid h-20 place-items-center rounded-lg bg-white px-3 ring-1 ring-line transition-shadow hover:ring-orange"
+              >
+                <img src={b.logo} alt={b.name} loading="lazy" className="max-h-7 w-auto max-w-[85%] object-contain" />
+                {b.exclusive && (
+                  <span className="absolute right-2 top-2" title="Exclusive in Sri Lanka">
+                    <CubeMark className="size-3" />
+                    <span className="sr-only">Exclusive in Sri Lanka</span>
+                  </span>
+                )}
+              </Link>
             </li>
           ))}
         </ul>
         <Link
           to="/products/d-nex-vitamin-d3-k2"
           onClick={onClose}
-          className="group grid grid-cols-[5.5rem_1fr] items-center gap-5 bg-pearl p-5 lg:col-span-3"
+          className="group col-span-3 grid grid-cols-[6rem_1fr] items-center gap-5 rounded-xl bg-ember p-5 text-white"
         >
-          <img src={dnexBottle} alt="" width="1122" height="1402" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          <img src={dnexBottle} alt="" width="1122" height="1402" loading="lazy" className="aspect-[4/5] w-full rounded-md object-cover" />
           <span>
-            <span className="meta block">Our own brand</span>
-            <span className="font-display mt-1 block text-2xl leading-tight text-ink group-hover:text-orange-ink">
-              D-NEX Vitamin D3 &amp; K2
+            <span className="block text-sm text-white/85">Our own brand</span>
+            <span className="mt-1 block text-xl font-semibold leading-tight">D-NEX Vitamin D3 &amp; K2</span>
+            <span className="mt-2 block text-sm underline decoration-amber underline-offset-4 group-hover:decoration-white">
+              Discover D-NEX
             </span>
           </span>
         </Link>
@@ -163,7 +189,7 @@ export default function Header() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        setScrolled(window.scrollY > 24);
+        setScrolled(window.scrollY > 8);
       });
     };
     onScroll();
@@ -192,43 +218,32 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 transition-[background-color] duration-500 ${
-          scrolled || panelOpen ? "bg-white/95 backdrop-blur-md" : "bg-white"
-        }`}
         onMouseLeave={closePanel}
+        className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled || panelOpen ? "shadow-[0_1px_0_var(--color-line),0_10px_30px_-24px_rgba(26,28,32,0.5)]" : "shadow-[0_1px_0_var(--color-line)]"
+        }`}
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
+        <div className="container-x flex h-18 items-center justify-between gap-6 sm:h-20">
+          <Link to="/" onMouseEnter={closePanel} aria-label="Elysium Global Holding, home" className="shrink-0">
+            <img
+              src="/img/logo-240.webp"
+              srcSet="/img/logo-240.webp 1x, /img/logo-480.webp 2x"
+              width="240"
+              height="86"
+              alt="Elysium Global Holding"
+              className="h-11 w-auto sm:h-12"
+            />
+          </Link>
 
-        {/* Utility line: collapses on scroll. */}
-        <div
-          className={`hidden border-b border-hair transition-[max-height,opacity] duration-500 ease-[var(--ease-cine)] lg:block ${
-            scrolled ? "max-h-0 overflow-hidden opacity-0" : "max-h-12 opacity-100"
-          }`}
-        >
-          <div className="container-x flex h-10 items-center justify-between">
-            <p className="meta">Colombo, Sri Lanka. Since 2016.</p>
-            <div className="flex items-center gap-7">
-              {directors.map((d) => (
-                <DirectorContact key={d.id} person={d} />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div
-          className={`container-x grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-500 ease-[var(--ease-cine)] ${
-            scrolled ? "h-16" : "h-20 lg:h-24"
-          }`}
-        >
-          {/* Left: links (desktop) or menu button (phones) */}
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
-              {navLeft.map((item) =>
+          <nav aria-label="Main" className="hidden xl:block">
+            <ul className="flex items-center gap-1">
+              {links.map((item) =>
                 item.panel ? (
                   <li key={item.to} className="flex items-center" onMouseEnter={() => setPanelOn(pathname)}>
                     <NavItem item={item} />
@@ -238,14 +253,9 @@ export default function Header() {
                       aria-controls={panelId}
                       aria-label="Show all brands"
                       onClick={() => setPanelOn(panelOpen ? null : pathname)}
-                      className="ml-1 grid size-6 place-items-center text-ink-soft hover:text-ink"
+                      className="-ml-1.5 grid size-7 place-items-center rounded-md text-ink-soft hover:bg-mist hover:text-ink"
                     >
-                      <span
-                        aria-hidden
-                        className={`block size-1.5 border-b border-r border-current transition-transform duration-300 ${
-                          panelOpen ? "translate-y-0.5 rotate-[225deg]" : "-translate-y-0.5 rotate-45"
-                        }`}
-                      />
+                      <ChevronDown aria-hidden size={16} className={`transition-transform duration-300 ${panelOpen ? "rotate-180" : ""}`} />
                     </button>
                   </li>
                 ) : (
@@ -256,121 +266,92 @@ export default function Header() {
               )}
             </ul>
           </nav>
+
+          <div className="hidden items-center gap-2 xl:flex" onMouseEnter={closePanel}>
+            <Directors />
+            <Link to="/contact?topic=partnership" className="btn btn-primary !min-h-11 !px-4">
+              Partner with us
+            </Link>
+          </div>
+
           <button
             type="button"
             onClick={() => setMenuOn(pathname)}
             aria-expanded={menuOpen}
             aria-controls="site-menu"
-            className="flex items-center gap-3 justify-self-start py-2 text-[0.95rem] text-ink lg:hidden"
+            className="flex h-11 items-center gap-2.5 rounded-lg px-3 font-medium text-ink hover:bg-mist xl:hidden"
           >
-            <span aria-hidden className="grid gap-1.5">
-              <span className="block h-px w-6 bg-ink" />
-              <span className="block h-px w-4 bg-orange" />
-            </span>
+            <CubeMark className="size-5" />
             Menu
           </button>
-
-          {/* Centre: logo */}
-          <Link to="/" onMouseEnter={closePanel} className="justify-self-center" aria-label="Elysium Global Holding, home">
-            <img
-              src="/img/logo-240.webp"
-              srcSet="/img/logo-240.webp 1x, /img/logo-480.webp 2x"
-              width="240"
-              height="86"
-              alt="Elysium Global Holding"
-              className={`w-auto transition-[height] duration-500 ease-[var(--ease-cine)] ${
-                scrolled ? "h-9 sm:h-10" : "h-10 sm:h-12 lg:h-14"
-              }`}
-            />
-          </Link>
-
-          {/* Right: links + contact */}
-          <div className="flex items-center justify-end gap-8" onMouseEnter={closePanel}>
-            <nav aria-label="More" className="hidden lg:block">
-              <ul className="flex items-center gap-8">
-                {navRight.map((item) => (
-                  <li key={item.to}>
-                    <NavItem item={item} />
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <Link to="/contact" className="btn btn-secondary !min-h-10 !px-5 !py-2 text-sm">
-              Contact
-            </Link>
-          </div>
         </div>
-
-        {/* Hairline: grey at rest, an orange line draws across once the page scrolls. */}
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-hair" />
-        <span
-          aria-hidden
-          className={`absolute inset-x-0 bottom-0 h-px origin-left bg-orange transition-transform duration-700 ease-[var(--ease-cine)] ${
-            scrolled ? "scale-x-100" : "scale-x-0"
-          }`}
-        />
-
         <BrandsPanel open={panelOpen} id={panelId} onClose={closePanel} />
       </header>
 
-      {/* Full-screen menu (phones and tablets). Outside <header> so its blur can't trap it. */}
+      {/* Full-screen menu (phones, tablets, small laptops). Outside <header> so its blur can't trap it. */}
       <div
         id="site-menu"
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
         hidden={!menuOpen}
-        className="fixed inset-0 z-50 overflow-y-auto bg-white lg:hidden"
+        className="iso-grid fixed inset-0 z-50 overflow-y-auto bg-white xl:hidden"
       >
-        <div className="container-x flex min-h-full flex-col">
-          <div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center border-b border-hair">
+        <div className="container-x flex min-h-full flex-col bg-white/90">
+          <div className="flex h-18 items-center justify-between border-b border-line sm:h-20">
+            <img src="/img/logo-240.webp" width="240" height="86" alt="" className="h-11 w-auto sm:h-12" />
             <button
               type="button"
               onClick={() => setMenuOn(null)}
-              className="flex items-center gap-2 justify-self-start py-2 text-[0.95rem] text-ink"
+              className="flex h-11 items-center gap-2 rounded-lg px-3 font-medium text-ink hover:bg-mist"
             >
-              <X aria-hidden size={20} strokeWidth={1.5} />
+              <X aria-hidden size={20} strokeWidth={1.75} />
               Close
             </button>
-            <img src="/img/logo-240.webp" width="240" height="86" alt="" className="h-10 w-auto" />
-            <span />
           </div>
           <nav aria-label="Menu" className="py-6">
-            <ul>
-              {[{ to: "/", label: "Home" }, ...navLeft, ...navRight, { to: "/contact", label: "Contact" }].map((item) => (
-                <li key={item.to} className="border-b border-hair">
+            <ul className="grid gap-1 sm:grid-cols-2 sm:gap-x-8">
+              {[{ to: "/", label: "Home" }, ...links, { to: "/contact", label: "Contact" }].map((item) => (
+                <li key={item.to}>
                   <NavLink
                     to={item.to}
-                    end={item.to === "/"}
+                    end={item.to === "/" || item.to.includes("#")}
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-3 font-display text-[2.3rem] leading-tight ${
+                      `flex items-center gap-3 border-b border-line py-3.5 text-3xl font-semibold tracking-tight ${
                         isActive ? "text-orange-ink" : "text-ink"
                       }`
                     }
                   >
-                    {item.label}
-                    <ArrowUpRight aria-hidden size={22} strokeWidth={1.25} className="text-hair-strong" />
+                    {({ isActive }) => (
+                      <>
+                        <CubeMark tone={isActive ? "full" : "line"} className={`size-5 ${isActive ? "" : "text-line-strong"}`} />
+                        {item.label}
+                      </>
+                    )}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="mt-auto grid gap-6 pb-10 sm:grid-cols-2">
+          <div className="mt-auto grid gap-6 pb-8 sm:grid-cols-2">
             {directors.map((d) => (
-              <div key={d.id}>
-                <p className="font-display text-2xl">{d.name}</p>
+              <div key={d.id} className="rounded-xl bg-mist p-5">
+                <p className="text-lg font-semibold">{d.name}</p>
                 <p className="meta">{d.role}</p>
-                <a href={telHref(d.phone)} className="mt-2 flex items-center gap-2.5 text-ink-soft">
-                  <Phone aria-hidden size={16} className="text-orange-ink" strokeWidth={1.5} />
+                <a href={telHref(d.phone)} className="mt-3 flex items-center gap-2.5 text-ink-soft">
+                  <Phone aria-hidden size={16} strokeWidth={1.75} className="text-orange-ink" />
                   <span className="tabular">{d.phone}</span>
                 </a>
-                <a href={`mailto:${d.email}`} className="mt-1 flex items-center gap-2.5 text-ink-soft [overflow-wrap:anywhere]">
-                  <Mail aria-hidden size={16} className="shrink-0 text-orange-ink" strokeWidth={1.5} />
-                  {d.email}
+                <a href={`mailto:${d.email}`} className="mt-1 flex items-center gap-2.5 text-ink-soft ">
+                  <Mail aria-hidden size={16} strokeWidth={1.75} className="shrink-0 text-orange-ink" />
+                  <EmailText email={d.email} />
                 </a>
               </div>
             ))}
           </div>
+          <Link to="/contact?topic=partnership" className="btn btn-primary mb-8 w-full sm:w-auto sm:self-start">
+            Partner with us
+          </Link>
         </div>
       </div>
     </>

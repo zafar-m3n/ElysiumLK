@@ -1,77 +1,62 @@
 import { Link } from "react-router-dom";
 import { Phone } from "lucide-react";
 import Picture from "./Picture";
+import { HexFrame } from "./HexFrame";
 import { directors, telHref } from "@/data/site";
 
-// A photo that unveils from its lower edge when it scrolls into view (see useReveal).
+// Fades a block up when it scrolls into view (see useReveal in Layout).
 export function Reveal({ className = "", children }) {
-  return <div className={`reveal overflow-hidden ${className}`}>{children}</div>;
+  return <div className={`reveal ${className}`}>{children}</div>;
 }
 
-// Page opening: large centred title and introduction, then the page's photo.
-export function PageOpening({ title, lead, children, image, alt, position = "center", ratio = "aspect-[4/3] sm:aspect-[21/9]" }) {
+// Page opening: title and introduction on the left, the page's photo in a hexagon on the right,
+// over a faint isometric grid.
+export function PageOpening({ title, lead, children, image, alt, position = "center", imageNode }) {
   return (
-    <>
-      <section className="container-x pb-14 pt-16 text-center sm:pt-24 md:pb-20">
-        <div className="hero-rise">
-          <h1 className="font-display mx-auto max-w-[16ch] text-display text-ink">{title}</h1>
-          {lead && <p className="mx-auto mt-8 max-w-[52ch] text-lead text-ink-soft">{lead}</p>}
-          {children && <div className="mt-10 flex flex-wrap justify-center gap-3">{children}</div>}
+    <section className="relative overflow-hidden">
+      <div aria-hidden className="iso-grid absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
+      <div className="container-x grid items-center gap-12 pb-16 pt-14 md:pb-24 md:pt-20 lg:grid-cols-12">
+        <div className="hero-rise lg:col-span-7">
+          <h1 className="max-w-[16ch] text-display text-ink">{title}</h1>
+          {lead && <p className="mt-6 max-w-[54ch] text-lead text-ink-soft">{lead}</p>}
+          {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
         </div>
-      </section>
-      {image && (
-        <div className="container-x">
-          <Reveal>
-            <Picture
-              name={image}
-              alt={alt}
-              priority
-              sizes="(min-width: 1408px) 1296px, 100vw"
-              className={`${ratio} w-full object-cover`}
-              style={{ objectPosition: position }}
-            />
-          </Reveal>
-        </div>
-      )}
-    </>
+        {(image || imageNode) && (
+          <div className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+            {imageNode || (
+              <HexFrame reveal={false}>
+                <Picture
+                  name={image}
+                  alt={alt}
+                  priority
+                  sizes="(min-width: 1024px) 38vw, 90vw"
+                  className="h-full w-full object-cover"
+                  style={{ objectPosition: position }}
+                />
+              </HexFrame>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
-// Section heading with an optional introduction beside it.
-export function SectionHead({ title, children, className = "", center = false }) {
-  return (
-    <div className={`${center ? "text-center" : ""} ${className}`}>
-      <h2 className={`font-display max-w-[18ch] text-title text-ink ${center ? "mx-auto" : ""}`}>{title}</h2>
-      {children && (
-        <div className={`mt-6 max-w-[56ch] text-ink-soft ${center ? "mx-auto" : ""}`}>{children}</div>
-      )}
-    </div>
-  );
-}
-
-// A full orange chapter: the house colour taking over a section.
-export function OrangeChapter({ children, className = "" }) {
-  return <section className={`on-orange bg-orange text-ink ${className}`}>{children}</section>;
-}
-
-// Closing invitation for brands, shared by most pages.
+// Closing invitation for brands, shared by most pages: the texture photo full
+// width, with an orange panel cut on the isometric angle laid over it.
 export function PartnerInvite({ title = "Bringing your brand to Sri Lanka?" }) {
   return (
-    <section className="defer-render container-x py-24 md:py-32">
-      <div className="grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <Reveal>
-            <Picture
-              name="texture-band"
-              alt="Skincare gel and cream textures"
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </Reveal>
-        </div>
-        <div className="lg:col-span-5 lg:col-start-8">
-          <h2 className="font-display text-title text-ink">{title}</h2>
-          <p className="mt-6 max-w-[46ch] text-ink-soft">
+    <section className="defer-render relative isolate overflow-hidden">
+      <Picture
+        name="texture-band"
+        alt=""
+        sizes="100vw"
+        className="absolute inset-0 -z-10 h-full w-full object-cover object-[30%_50%]"
+      />
+      <div className="container-x flex min-h-[34rem] items-center justify-end py-20">
+        <div className="on-ember w-full max-w-2xl bg-ember p-8 text-white [clip-path:polygon(0_9%,100%_0,100%_100%,0_100%)] sm:p-12 sm:pt-16 lg:p-14 lg:pt-20">
+          <h2 className="text-title">{title}</h2>
+          <p className="mt-5 max-w-[46ch] text-lg text-white/90">
             We handle registration, distribution and marketing, and we already work with the dermatologists, clinics and
             pharmacies your customers trust. Tell us about your brand.
           </p>
@@ -80,7 +65,7 @@ export function PartnerInvite({ title = "Bringing your brand to Sri Lanka?" }) {
               Partner with us
             </Link>
             <a href={telHref(directors[0].phone)} className="btn btn-secondary">
-              <Phone aria-hidden size={16} strokeWidth={1.5} />
+              <Phone aria-hidden size={17} strokeWidth={1.75} />
               Call {directors[0].name.split(" ")[0]}
             </a>
           </div>
@@ -90,22 +75,21 @@ export function PartnerInvite({ title = "Bringing your brand to Sri Lanka?" }) {
   );
 }
 
-// Two-column list of sales channels.
-export function ChannelLists({ lists }) {
+// Partner names set as a cloud of tags around their channel.
+export function ChannelCloud({ label, names, tone }) {
   return (
-    <div className="grid gap-10 sm:grid-cols-2">
-      {lists.map(([label, list]) => (
-        <div key={label}>
-          <h3 className="border-b border-ink pb-3 font-semibold text-ink">{label}</h3>
-          <ul>
-            {list.map((p) => (
-              <li key={p} className="font-display-text border-b border-hair py-3 text-lg text-ink">
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div className="rounded-3xl bg-white p-7 ring-1 ring-line sm:p-9">
+      <div className="flex items-center gap-3">
+        <span aria-hidden className={`hex inline-block h-6 w-5 ${tone}`} />
+        <h3 className="text-2xl text-ink">{label}</h3>
+      </div>
+      <ul className="mt-6 flex flex-wrap gap-2.5">
+        {names.map((n) => (
+          <li key={n} className="rounded-full bg-mist px-4 py-2 text-ink">
+            {n}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

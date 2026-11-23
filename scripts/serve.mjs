@@ -41,6 +41,10 @@ createServer((req, res) => {
     res.writeHead(308, { Location: pathname.slice(0, -1) });
     return res.end();
   }
+  if (pathname === "/brands") {
+    res.writeHead(308, { Location: "/#brands" });
+    return res.end();
+  }
   const file = resolve(pathname);
   if (!file) {
     res.writeHead(404, { "Content-Type": types[".html"] });

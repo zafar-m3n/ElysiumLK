@@ -154,18 +154,24 @@ export const divisions = [
   {
     sector: "Beauty, dermatology and health",
     entity: "Elysium Global Holdings (Pvt) Ltd",
+    short: "Elysium Global",
+    sectorShort: "Beauty & health",
     body: "Importer, distributor and brand builder for international skincare and dermatology brands, and owner of the D-NEX supplement range.",
-    links: [{ label: "Our brands", to: "/brands" }],
+    links: [{ label: "Our brands", to: "/#brands" }],
   },
   {
     sector: "Sanitaryware and hardware",
     entity: "Revolve Tec (Pvt) Ltd",
+    short: "Revolve Tec",
+    sectorShort: "Sanitaryware",
     body: "Our sanitaryware and hardware business is built largely around our own brands, developed over the past 20 years. Exclusive distribution partner for Inoxstyle, Italy.",
     links: [{ label: "inoxstyle.com", href: "https://www.inoxstyle.com" }],
   },
   {
     sector: "Flavours, fragrances, tea and spices",
     entity: "Ceylon Flavors & Fragrances (Pvt) Ltd",
+    short: "Ceylon Flavors & Fragrances",
+    sectorShort: "Flavours, tea & spices",
     body: "Exclusive distribution partner for Grupo Carinsa, Spain, and Argeville, France. Our tea and spice business is built around our own brands.",
     links: [
       { label: "carinsa.com", href: "https://www.carinsa.com" },
@@ -175,6 +181,8 @@ export const divisions = [
   {
     sector: "Pharmaceuticals",
     entity: "Healthtrust (Pvt) Ltd",
+    short: "Healthtrust",
+    sectorShort: "Pharmaceuticals",
     body: "Serves a wide range of customers, including some of the largest pharmacies and hospitals in Sri Lanka, and holds exclusive distribution rights to a range of OTC vitamins and dermatology products.",
     links: [],
   },

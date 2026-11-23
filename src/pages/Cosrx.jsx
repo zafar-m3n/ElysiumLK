@@ -1,7 +1,9 @@
-import { ArrowUpRight } from "lucide-react";
-import { ChannelLists, OrangeChapter, PartnerInvite, Reveal } from "@/components/Blocks";
+import { ChannelCloud, PageOpening, PartnerInvite } from "@/components/Blocks";
+import { HexFrame } from "@/components/HexFrame";
+import { Honeycomb } from "@/components/Honeycomb";
 import Picture from "@/components/Picture";
 import { SocialIcon } from "@/components/SocialIcon";
+import { Timeline } from "@/components/Timeline";
 import { cosrxStrategies, salesChannels } from "@/data/content";
 import { cosrxSocials } from "@/data/site";
 import cosrxLogo from "@/assets/cosrx.png";
@@ -22,107 +24,89 @@ const timeline = [
     title: "Growth on four fronts",
     body: "The market is still underpenetrated, so we set out to grow the brand through social media, clinics, retail and regulatory approval.",
   },
+  {
+    year: "Now",
+    title: "A leading brand",
+    body: "COSRX is now one of the leading skincare brands in Sri Lanka, sold through pharmacies and recommended by skin clinics around the country.",
+  },
 ];
 
 export default function Cosrx() {
   return (
     <>
-      <section className="container-x pb-14 pt-16 text-center sm:pt-24 md:pb-20">
-        <div className="hero-rise">
-          <img src={cosrxLogo} alt="COSRX" width="494" height="102" className="mx-auto h-9 w-auto mix-blend-multiply" />
-          <h1 className="font-display mx-auto mt-10 max-w-[14ch] text-display text-ink">
-            <span className="sr-only">COSRX: </span>A success story in Sri Lanka
-          </h1>
-          <p className="mx-auto mt-8 max-w-[52ch] text-lead text-ink-soft">
-            How a Korean skincare brand became one of the leading skincare brands in Sri Lanka, with Elysium as its
-            exclusive partner since 2021.
-          </p>
-        </div>
-      </section>
-      <div className="container-x">
-        <Reveal>
-          <Picture
-            name="operations"
-            alt="Shelves stocked with pharmacy and skincare products"
-            priority
-            sizes="(min-width: 1408px) 1296px, 100vw"
-            className="aspect-[4/3] w-full object-cover object-[50%_30%] sm:aspect-[21/9]"
-          />
-        </Reveal>
-      </div>
+      <PageOpening
+        title={
+          <>
+            <img src={cosrxLogo} alt="COSRX" width="494" height="102" className="mb-6 block h-9 w-auto" />
+            <span className="block">A success story in Sri Lanka</span>
+          </>
+        }
+        lead="How a Korean skincare brand became one of the leading skincare brands in Sri Lanka, with Elysium as its exclusive partner since 2021."
+        imageNode={
+          <HexFrame reveal={false}>
+            <Picture
+              name="operations"
+              alt="Shelves stocked with pharmacy and skincare products"
+              priority
+              sizes="(min-width: 1024px) 38vw, 90vw"
+              className="h-full w-full object-cover"
+            />
+          </HexFrame>
+        }
+      />
 
-      <section className="container-x py-24 md:py-36">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <h2 className="font-display text-title text-ink lg:col-span-4">How it happened</h2>
-          <ol className="lg:col-span-7 lg:col-start-6">
-            {timeline.map((t) => (
-              <li key={t.year} className="grid gap-x-10 gap-y-2 border-t border-hair py-10 last:border-b sm:grid-cols-[8rem_1fr]">
-                <p className="font-display tabular text-5xl leading-none text-orange">{t.year}</p>
-                <div>
-                  <h3 className="font-display text-3xl text-ink">{t.title}</h3>
-                  <p className="mt-3 text-ink-soft">{t.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <OrangeChapter className="defer-render">
+      <section className="bg-mist">
         <div className="container-x py-24 md:py-32">
-          <h2 className="font-display max-w-[14ch] text-title text-white">What we did</h2>
-          <ul className="mt-16 grid gap-x-12 gap-y-12 sm:grid-cols-2">
-            {cosrxStrategies.map((s) => (
-              <li key={s.title} className="border-t border-ink/30 pt-6">
-                <h3 className="font-display text-[2.2rem] leading-tight">{s.title}</h3>
-                <p className="mt-3 max-w-[48ch]">{s.body}</p>
-              </li>
-            ))}
-          </ul>
+          <h2 className="mx-auto max-w-[16ch] text-center text-title text-ink">How it happened</h2>
+          <div className="mt-16">
+            <Timeline entries={timeline} />
+          </div>
         </div>
-      </OrangeChapter>
+      </section>
+
+      <section className="defer-render on-ember facet-top bg-ember pt-16 text-white md:pt-24">
+        <div className="container-x pb-24 md:pb-32">
+          <h2 className="mx-auto max-w-[16ch] text-center text-title">What we did</h2>
+          <Honeycomb tone="ember" className="mt-16" items={cosrxStrategies} />
+        </div>
+      </section>
 
       <section className="defer-render container-x py-24 md:py-32">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h2 className="font-display text-title text-ink">Where customers find COSRX</h2>
-            <p className="mt-6 max-w-[46ch] text-ink-soft">
-              COSRX is sold through pharmacies and recommended by skin clinics around the country, including:
-            </p>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ChannelLists
-              lists={[
-                ["Pharmacies", salesChannels.pharmacies],
-                ["Skin clinics", salesChannels.clinics],
-              ]}
-            />
-          </div>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <h2 className="max-w-[16ch] text-title text-ink lg:col-span-6">Where customers find COSRX</h2>
+          <p className="text-lg text-ink-soft lg:col-span-5 lg:col-start-8">
+            COSRX is sold through pharmacies and recommended by skin clinics around the country, including:
+          </p>
+        </div>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <ChannelCloud label="Pharmacies" names={salesChannels.pharmacies} tone="bg-amber" />
+          <ChannelCloud label="Skin clinics" names={salesChannels.clinics} tone="bg-orange" />
         </div>
       </section>
 
-      <section className="defer-render bg-pearl">
-        <div className="container-x grid gap-12 py-24 md:py-28 lg:grid-cols-12">
+      <section className="defer-render bg-mist">
+        <div className="container-x grid gap-12 py-24 md:py-28 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <h2 className="font-display text-title text-ink">Follow COSRX Sri Lanka</h2>
-            <p className="mt-6 text-ink-soft">The channels we created and run for the brand.</p>
+            <h2 className="text-title text-ink">Follow COSRX Sri Lanka</h2>
+            <p className="mt-5 text-lg text-ink-soft">The channels we created and run for the brand.</p>
           </div>
-          <ul className="grid gap-px self-center bg-hair sm:grid-cols-2 lg:col-span-7">
+          <ul className="flex flex-wrap justify-center gap-2 lg:col-span-7 lg:justify-end">
             {cosrxSocials.map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 bg-white p-6 transition-colors hover:bg-orange-soft"
+                  className="hex group grid aspect-[1/1.1547] w-32 place-items-center bg-white p-3 text-center transition-colors hover:bg-ember sm:w-36"
                 >
-                  <SocialIcon name={s.icon} className="size-6 text-orange-ink" />
                   <span>
-                    <span className="meta block">{s.label}</span>
-                    <span className="block font-semibold text-ink">{s.handle}</span>
+                    <SocialIcon name={s.icon} className="mx-auto size-7 text-orange-ink group-hover:text-white" />
+                    <span className="mt-2 block text-sm text-mute group-hover:text-white">{s.label}</span>
+                    <span className="block text-[0.74rem] font-semibold leading-tight text-ink [overflow-wrap:anywhere] group-hover:text-white">
+                      {s.handle}
+                    </span>
+                    <span className="sr-only">(opens in a new tab)</span>
                   </span>
-                  <ArrowUpRight aria-hidden size={18} className="ml-auto text-mute group-hover:text-ink" />
-                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
             ))}

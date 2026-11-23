@@ -1,8 +1,7 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Brands from "./pages/Brands";
 import Dnex from "./pages/Dnex";
 import Services from "./pages/Services";
 import Cosrx from "./pages/Cosrx";
@@ -16,7 +15,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
-        <Route path="brands" element={<Brands />} />
+        <Route path="brands" element={<Navigate to="/#brands" replace />} />
         <Route path="products/d-nex-vitamin-d3-k2" element={<Dnex />} />
         <Route path="services" element={<Services />} />
         <Route path="cosrx-success-story" element={<Cosrx />} />

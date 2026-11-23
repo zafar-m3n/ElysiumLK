@@ -11,19 +11,10 @@ export const routes = [
     description:
       "Elysium Global Holding registers, distributes and markets international skincare, dermatology and health brands in Sri Lanka, including COSRX and our own D-NEX Vitamin D3 & K2 supplement.",
     keywords:
-      "Elysium Global, Elysium Global Holding, D-NEX, D-NEX Vitamin D3 K2, Vitamin D3 K2 Sri Lanka, Vitamin D-3 K-2 Sri Lanka, health supplements Sri Lanka, skincare distributor Sri Lanka, K-beauty Sri Lanka, COSRX Sri Lanka, pharmaceuticals Sri Lanka",
+      "Elysium Global, Elysium Global Holding, D-NEX, D-NEX Vitamin D3 K2, Vitamin D3 K2 Sri Lanka, Vitamin D-3 K-2 Sri Lanka, health supplements Sri Lanka, skincare distributor Sri Lanka, K-beauty Sri Lanka, COSRX Sri Lanka, LANEIGE Sri Lanka, Anua Sri Lanka, Dose & Co Sri Lanka, Korean skincare brands Sri Lanka, pharmaceuticals Sri Lanka",
     image: "/og/home.jpg",
     imageAlt: "Elysium Global Holding: skincare and health brands in Sri Lanka",
     priority: "1.0",
-  },
-  {
-    path: "/brands",
-    title: "Our Brands | COSRX, LANEIGE, Anua & D-NEX in Sri Lanka | Elysium",
-    description:
-      "The international skincare brands Elysium distributes in Sri Lanka, including exclusive partnerships with COSRX and Dose & Co, plus our own D-NEX Vitamin D3 & K2.",
-    image: "/og/brands.jpg",
-    imageAlt: "Skincare products from Elysium's partner brands",
-    priority: "0.9",
   },
   {
     path: "/products/d-nex-vitamin-d3-k2",

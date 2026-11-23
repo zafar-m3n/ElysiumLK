@@ -23,16 +23,17 @@ try {
   desk.on("pageerror", (e) => errors.push(e.message));
   desk.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await desk.goto(base + "/", { waitUntil: "networkidle" });
-  await desk.getByRole("button", { name: /Ayub Khan/ }).hover();
+  await desk.getByRole("button", { name: "Directors" }).hover();
   check("director popover shows on hover", await desk.getByRole("link", { name: "+94 743 115 383" }).first().isVisible());
   await desk.mouse.move(10, 600);
-  await desk.getByRole("button", { name: /Raisul Haq/ }).focus();
-  check("director popover shows on keyboard focus", await desk.getByRole("link", { name: "elysiumglobal.raisulhaq@gmail.com" }).first().isVisible());
+  await desk.waitForTimeout(300);
+  await desk.getByRole("button", { name: "Directors" }).click();
+  check("director popover opens on click/tap", await desk.getByRole("link", { name: "elysiumglobal.raisulhaq@gmail.com" }).first().isVisible());
   await desk.keyboard.press("Escape");
-  await desk.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Brands" }).click();
-  await desk.waitForURL("**/brands");
-  await desk.waitForFunction(() => document.title.startsWith("Our Brands"), null, { timeout: 3000 }).catch(() => {});
-  check("client-side navigation updates title", (await desk.title()).startsWith("Our Brands"), await desk.title());
+  await desk.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Services" }).click();
+  await desk.waitForURL("**/services");
+  await desk.waitForFunction(() => document.title.startsWith("Brand Distribution"), null, { timeout: 3000 }).catch(() => {});
+  check("client-side navigation updates title", (await desk.title()).startsWith("Brand Distribution"), await desk.title());
   await desk.goto(base + "/products/d-nex-vitamin-d3-k2", { waitUntil: "networkidle" });
   const firstSrc = await desk.locator("main img").first().getAttribute("src");
   await desk.getByRole("button", { name: /Show photo 3/ }).click();
@@ -43,38 +44,33 @@ try {
   // Navbar: brands panel, and the bar slimming with an orange line on scroll
   await desk.goto(base + "/", { waitUntil: "networkidle" });
   await desk.getByRole("button", { name: "Show all brands" }).click();
-  check("brands panel opens from the navbar", await desk.locator("header").getByRole("link", { name: "All brands" }).isVisible());
+  check("brands panel opens from the navbar", await desk.locator("header").getByRole("link", { name: "See all brands" }).isVisible());
   await desk.keyboard.press("Escape");
   await desk.waitForTimeout(600);
-  check("brands panel closes with Escape", !(await desk.locator("header").getByRole("link", { name: "All brands" }).isVisible()));
-  const barAtTop = await desk.evaluate(() => document.querySelector("header").getBoundingClientRect().height);
+  check("brands panel closes with Escape", !(await desk.locator("header").getByRole("link", { name: "See all brands" }).isVisible()));
+  const shadowAtTop = await desk.evaluate(() => getComputedStyle(document.querySelector("header")).boxShadow);
   await desk.mouse.wheel(0, 600);
-  await desk.waitForTimeout(900);
-  const barScrolled = await desk.evaluate(() => document.querySelector("header").getBoundingClientRect().height);
-  check("navbar slims down on scroll", barScrolled < barAtTop - 20, `${barAtTop} -> ${barScrolled}`);
+  await desk.waitForTimeout(500);
+  const shadowScrolled = await desk.evaluate(() => getComputedStyle(document.querySelector("header")).boxShadow);
+  check("navbar gains a shadow on scroll", shadowAtTop !== shadowScrolled);
 
-  // Signature moment: the aperture opens the hero photo with scroll
+  // Signature moment: the three faces fold into the cube, then light one at a time
   await desk.evaluate(() => window.scrollTo(0, 0));
   await desk.waitForTimeout(400);
-  const p = () => desk.evaluate(() => Number(document.querySelector('[aria-label="Introduction"]').style.getPropertyValue("--p")));
-  const p0 = await p();
-  await desk.evaluate(() => {
-    const s = document.querySelector('[aria-label="Introduction"]');
-    window.scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * 0.4);
-  });
-  await desk.waitForTimeout(400);
-  const p1 = await p();
-  await desk.evaluate(() => {
-    const s = document.querySelector('[aria-label="Introduction"]');
-    window.scrollTo(0, s.offsetTop + s.offsetHeight);
-  });
-  await desk.waitForTimeout(400);
-  const p2 = await p();
-  check("aperture starts framed, opens part-way, then fully", p0 < 0.05 && p1 > 0.2 && p1 < 0.9 && p2 === 1, `${p0} / ${p1} / ${p2}`);
+  const fold = () => desk.evaluate(() => Number(document.querySelector('[aria-labelledby="facets-title"]').style.getPropertyValue("--fold")));
+  const lit = () =>
+    desk.evaluate(() => [...document.querySelectorAll('[aria-labelledby="facets-title"] svg polygon[fill^="var"]')].map((p) => p.style.opacity));
+  const f0 = await fold();
+  await desk.evaluate(() => document.querySelectorAll('[aria-labelledby="facets-title"] ol > li')[1].scrollIntoView({ block: "center" }));
+  await desk.waitForTimeout(700);
+  const f1 = await fold();
+  const l1 = await lit();
+  check("faces start apart and fold into the cube", f0 < 0.6 && f1 === 1, `${f0} -> ${f1}`);
+  check("the face for the part being read lights up", l1.filter((o) => o === "1").length === 1 && l1[1] === "1", l1.join(","));
   const reduced = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   await reduced.goto(base + "/", { waitUntil: "networkidle" });
-  const rp = await reduced.evaluate(() => document.querySelector('[aria-label="Introduction"]').style.getPropertyValue("--p"));
-  check("with reduced motion, the photo is shown fully open", rp === "1", rp);
+  const rf = await reduced.evaluate(() => document.querySelector('[aria-labelledby="facets-title"]').style.getPropertyValue("--fold"));
+  check("with reduced motion, the cube is shown assembled", rf === "1", rf);
   await reduced.close();
 
   // Head tags on a pre-rendered page (what WhatsApp/Facebook/LinkedIn read)
@@ -85,7 +81,9 @@ try {
   check("D-NEX page has Product structured data", html.includes('"@type":"Product"'));
   check("page HTML contains rendered content (not empty shell)", html.includes("Product details"));
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-  check("sitemap lists 8 pages", (sitemap.match(/<loc>/g) || []).length === 8);
+  check("sitemap lists 7 pages", (sitemap.match(/<loc>/g) || []).length === 7);
+  const old = await fetch(base + "/brands", { redirect: "manual" });
+  check("old /brands address redirects to the home brands section", [301, 308].includes(old.status) && old.headers.get("location") === "/#brands", `${old.status} ${old.headers.get("location")}`);
 
   // Phone: menu, contact form
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });

@@ -8,7 +8,7 @@ export default function NotFound() {
         <Link to="/" className="btn btn-primary">
           Go to the home page
         </Link>
-        <Link to="/brands" className="btn btn-secondary">
+        <Link to="/#brands" className="btn btn-secondary">
           Our brands
         </Link>
         <Link to="/contact" className="btn btn-secondary">
