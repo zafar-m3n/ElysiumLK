@@ -1,215 +1,197 @@
 import { Link } from "react-router-dom";
 import Picture from "@/components/Picture";
-import { DocHead, Fields, PartnerBand } from "@/components/Blocks";
-import { Journey } from "@/components/Journey";
-import { Register } from "@/components/Register";
-import { Stamp } from "@/components/Stamp";
-import dnexLifestyle from "@/assets/dnex-vitamin-d3-k2-lifestyle.webp";
+import { Aperture } from "@/components/Aperture";
+import { BrandWall } from "@/components/BrandWall";
+import { OrangeChapter, PartnerInvite, Reveal, SectionHead } from "@/components/Blocks";
+import { process } from "@/data/content";
+import boxBottle from "@/assets/dnex-vitamin-d3-k2-box-bottle.webp";
+import cosrxLogo from "@/assets/cosrx.png";
 
-function Hero() {
+function Opening() {
   return (
-    <section className="container-x pt-8 sm:pt-10">
-      <DocHead title="Import manifest" refText="Elysium Global Holding, Colombo" />
-
-      <h1 className="font-display mt-10 text-[clamp(3.1rem,0.5rem+8.6vw,8.1rem)] leading-[0.94] text-ink lg:mt-14 lg:whitespace-nowrap">
-        From Seoul <br className="lg:hidden" />
-        to the shelf.
-      </h1>
-      <div className="mt-8 grid gap-8 lg:grid-cols-12">
-        <p className="max-w-[48ch] text-lead text-ink-soft lg:col-span-6">
-          We bring international skincare, dermatology and health brands to Sri Lanka, and handle every step between:
-          registration, quality, distribution and marketing.
+    <section className="container-x pb-14 pt-16 text-center sm:pt-24 md:pb-20">
+      <div className="hero-rise">
+        <h1 className="font-display mx-auto max-w-[15ch] text-display text-ink">
+          International skincare and health brands, brought to Sri Lanka
+        </h1>
+        <p className="mx-auto mt-8 max-w-[54ch] text-lead text-ink-soft">
+          Elysium Global Holding is a Colombo importer, distributor and brand builder. We register, distribute and
+          market brands such as COSRX, LANEIGE and Anua, alongside our own D-NEX supplements.
         </p>
-        <div className="flex flex-wrap items-start gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end lg:pt-1">
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link to="/contact?topic=partnership" className="btn btn-primary">
             Partner with us
           </Link>
           <Link to="/brands" className="btn btn-secondary">
-            See the brands
+            Our brands
           </Link>
-        </div>
-      </div>
-
-      <div className="relative mt-12 lg:mt-16">
-        <div className="overflow-hidden bg-sand">
-          <Picture
-            name="home-hero"
-            alt="A glass serum bottle on a white stand against a warm beige wall"
-            priority
-            sizes="(min-width: 1344px) 1248px, 100vw"
-            className="aspect-[4/3] w-full object-cover object-[12%_60%] sm:aspect-[2/1] sm:object-left"
-          />
-        </div>
-
-        {/* The manifest slip: real facts, set as fields. */}
-        <div className="relative -mt-10 ml-auto w-[92%] sm:-mt-16 sm:w-[27rem] lg:absolute lg:-bottom-14 lg:right-10 lg:mt-0">
-          <div className="sheet perforated p-6 pb-9">
-          <DocHead title="Consignment" refText="EGH / 2016" />
-          <Fields
-            cols="grid-cols-2"
-            items={[
-              ["Origin", "Seoul and beyond"],
-              ["Destination", "Sri Lanka"],
-              ["Partner brands", "12 international"],
-              ["Exclusive", "COSRX, Dose & Co"],
-              ["Consignee", "Elysium Global"],
-              ["Trading since", "2016"],
-            ]}
-          />
-          </div>
-          <Stamp
-            top="Elysium checkpoint"
-            bottom="Colombo, Sri Lanka"
-            center="Cleared"
-            sub="For sale"
-            rotate={-12}
-            size={112}
-            className="absolute -right-3 -top-12 sm:-right-8"
-          />
         </div>
       </div>
     </section>
   );
 }
 
-function Background() {
+function Introduction() {
   return (
-    <section className="container-x pt-24 lg:pt-36">
-      <div className="grid gap-8 border-t-[1.5px] border-ink pt-8 lg:grid-cols-12">
-        <p className="field-label lg:col-span-2">Consignee</p>
-        <p className="font-display text-[clamp(1.8rem,1.2rem+2.2vw,3rem)] leading-[1.12] text-ink lg:col-span-7">
-          Since 2016 we have brought international skincare to Sri Lankan pharmacies, clinics and homes. Since 2021 we
-          have been the exclusive partner of COSRX, now one of the country's leading skincare brands.
+    <section className="container-x py-24 md:py-36">
+      <div className="grid gap-14 lg:grid-cols-12">
+        <p className="font-display-text text-[clamp(1.7rem,1.2rem+1.9vw,3rem)] leading-[1.22] text-ink lg:col-span-7">
+          We are the partner international brands rely on to enter and grow in Sri Lanka, from regulatory approval to the
+          pharmacy shelf, and to the dermatologists, clinics and retailers who recommend them.
         </p>
-        <div className="lg:col-span-3">
-          <p className="text-ink-soft">
-            Elysium is part of a family-run Colombo group that has traded across several industries for more than 15
-            years.
-          </p>
-          <Link to="/about" className="link mt-3 inline-block font-semibold">
-            Our story
+        <dl className="self-end border-t border-ink lg:col-span-4 lg:col-start-9">
+          {[
+            ["Founded", "2016, Colombo"],
+            ["Partner brands", "Twelve international"],
+            ["Exclusive in Sri Lanka", "COSRX, Dose & Co"],
+            ["Part of", "A family group trading 15+ years"],
+          ].map(([k, v]) => (
+            <div key={k} className="flex items-baseline justify-between gap-6 border-b border-hair py-4">
+              <dt className="meta">{k}</dt>
+              <dd className="text-right font-semibold text-ink">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function Brands() {
+  return (
+    <section className="defer-render bg-pearl">
+      <div className="container-x py-24 md:py-32">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <SectionHead title="The brands we carry" />
+          <Link to="/brands" className="link shrink-0 font-semibold">
+            All brands
           </Link>
         </div>
+        <BrandWall className="mt-14" />
       </div>
     </section>
   );
 }
 
-function RegisterExtract() {
+function Services() {
   return (
-    <section className="defer-render bg-carbon">
-      <div className="container-x py-20 md:py-28">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <h2 className="font-display text-title text-ink lg:col-span-6">The consignment register</h2>
-          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
-            <p className="text-ink-soft">
-              Twelve international skincare brands are on our register today. Two of them are distributed in Sri Lanka
-              only by Elysium.
-            </p>
-            <Link to="/brands" className="link mt-3 inline-block font-semibold">
-              Read the full register
-            </Link>
-          </div>
-        </div>
-        <Register limit={6} className="mt-12" />
-      </div>
-    </section>
-  );
-}
-
-function DnexLabel() {
-  return (
-    <section className="defer-render container-x py-20 md:py-28">
-      <div className="grid items-center gap-12 lg:grid-cols-12">
+    <section className="defer-render container-x py-24 md:py-36">
+      <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <img
-            src={dnexLifestyle}
-            alt="D-NEX Vitamin D3 and K2 supplement bottle and box on a sunlit table"
-            width="1122"
-            height="1402"
-            loading="lazy"
-            className="aspect-[4/5] w-full object-cover"
-          />
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <h2 className="font-display text-title text-ink">D-NEX Vitamin D3 &amp; K2</h2>
-          <p className="mt-5 max-w-[50ch] text-ink-soft">
-            Our own brand, made for Sri Lanka. Each capsule combines Vitamin D3 with Vitamin K2 to support bone health
-            and cardiovascular wellness.
-          </p>
-
-          {/* Dispensary label */}
-          <div className="sheet mt-9 max-w-lg p-6">
-            <div className="flex items-baseline justify-between border-b-[6px] border-ink pb-2">
-              <span className="font-cond text-3xl font-semibold tracking-wide text-ink">D-NEX</span>
-              <span className="field-label">Dietary supplement</span>
-            </div>
-            <dl className="tabular">
-              {[
-                ["Vitamin D3", "1,000 IU"],
-                ["Vitamin K2", "45 mcg"],
-                ["Per container", "120 capsules"],
-              ].map(([k, v]) => (
-                <div key={k} className="flex items-baseline justify-between border-b border-rule py-3">
-                  <dt className="font-semibold text-ink">{k}</dt>
-                  <dd className="field-value">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="field-label mt-3">Amount per capsule. Brand owner: Elysium Global Holding.</p>
+          <div className="lg:sticky lg:top-28">
+            <SectionHead title="What we do for a brand">
+              <p>One partner for everything a brand needs to sell in Sri Lanka.</p>
+            </SectionHead>
+            <Link to="/services" className="link mt-6 inline-block font-semibold">
+              How we work
+            </Link>
+            <Reveal className="mt-12 hidden lg:block">
+              <Picture
+                name="operations"
+                alt="Shelves stocked with pharmacy and skincare products"
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                className="aspect-[4/5] w-full object-cover"
+              />
+            </Reveal>
           </div>
+        </div>
+        <ol className="lg:col-span-6 lg:col-start-7">
+          {process.map((step, i) => (
+            <li
+              key={step.title}
+              className="grid grid-cols-[4rem_1fr] border-t border-hair py-10 first:border-ink sm:grid-cols-[6rem_1fr]"
+            >
+              <span aria-hidden className="font-display tabular text-5xl leading-none text-orange sm:text-6xl">
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="font-display text-[2rem] leading-tight text-ink">{step.title}</h3>
+                <p className="mt-3 text-ink-soft">{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
 
-          <div className="mt-8 flex flex-wrap gap-3">
+function Dnex() {
+  return (
+    <OrangeChapter className="defer-render">
+      <div className="container-x grid items-center gap-14 py-24 md:py-32 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-[clamp(3rem,1.6rem+5vw,7rem)] leading-[0.98] text-white">
+            D-NEX Vitamin D3 &amp; K2
+          </h2>
+          <p className="mt-8 max-w-[46ch] text-lg">
+            Our own brand, made for Sri Lanka. Each capsule combines Vitamin D3 with Vitamin K2 to support bone health and
+            cardiovascular wellness.
+          </p>
+          <dl className="mt-10 grid max-w-lg grid-cols-3 border-y border-ink/30">
+            {[
+              ["Vitamin D3", "1,000 IU"],
+              ["Vitamin K2", "45 mcg"],
+              ["Capsules", "120"],
+            ].map(([k, v], i) => (
+              <div key={k} className={`py-4 ${i ? "border-l border-ink/30 pl-4" : ""}`}>
+                <dt className="meta">{k}</dt>
+                <dd className="font-display tabular mt-1 text-3xl">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/products/d-nex-vitamin-d3-k2" className="btn btn-primary">
-              About D-NEX
+              Discover D-NEX
             </Link>
             <Link to="/contact?topic=d-nex" className="btn btn-secondary">
               Order or stock D-NEX
             </Link>
           </div>
         </div>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <Reveal className="bg-white p-4 sm:p-6">
+            <img
+              src={boxBottle}
+              alt="D-NEX Vitamin D3 and K2 box and bottle"
+              width="1122"
+              height="1402"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
+          </Reveal>
+        </div>
       </div>
-    </section>
+    </OrangeChapter>
   );
 }
 
-function CaseFile() {
+function Cosrx() {
   return (
-    <section className="defer-render on-harbour bg-harbour text-on-harbour">
-      <div className="container-x py-20 md:py-28">
-        <DocHead title="Case file" refText="COSRX Sri Lanka" />
-        <div className="grid gap-12 pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h2 className="font-display text-title text-white">How we built COSRX in Sri Lanka</h2>
-            <p className="mt-6 max-w-[50ch] text-on-harbour-soft">
-              When Korean skincare took off locally, we became COSRX's exclusive partner. Today it is one of the leading
-              skincare brands in the country.
-            </p>
-            <Fields
-              className="mt-8 max-w-md"
-              items={[
-                ["Partner since", "2021"],
-                ["Status", "Exclusive distributor"],
-              ]}
-            />
-            <Link to="/cosrx-success-story" className="btn btn-secondary mt-10">
-              Open the case file
-            </Link>
-          </div>
-          <ol className="lg:col-span-5 lg:col-start-8">
-            {[
-              "Registered the brand and its products with the NMRA",
-              "Built and ran COSRX Sri Lanka's Instagram, Facebook and TikTok",
-              "Brought dermatologists and skin clinics on board",
-              "Won shelf space in malls and pharmacy chains",
-            ].map((item, i) => (
-              <li key={item} className="grid grid-cols-[3rem_1fr] border-b border-harbour-rule py-5 first:border-t">
-                <span className="field-value tabular !text-stamp-light">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-on-harbour">{item}</span>
-              </li>
-            ))}
-          </ol>
+    <section className="defer-render container-x py-24 md:py-36">
+      <div className="grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <img src={cosrxLogo} alt="COSRX" width="494" height="102" loading="lazy" className="h-8 w-auto mix-blend-multiply" />
+          <blockquote className="font-display mt-10 text-[clamp(2.2rem,1.4rem+3vw,4.4rem)] leading-[1.06] text-ink">
+            Our exclusive partner since 2021, COSRX is now one of the leading skincare brands in Sri Lanka.
+          </blockquote>
+          <Link to="/cosrx-success-story" className="btn btn-secondary mt-12">
+            Read the COSRX story
+          </Link>
         </div>
+        <ul className="self-end lg:col-span-4 lg:col-start-9">
+          {[
+            "Registered the brand and its products with the NMRA",
+            "Built and ran COSRX Sri Lanka's social channels",
+            "Brought dermatologists and skin clinics on board",
+            "Won shelf space in malls and pharmacy chains",
+          ].map((item) => (
+            <li key={item} className="flex gap-4 border-t border-hair py-5 text-ink last:border-b">
+              <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-orange" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -218,13 +200,20 @@ function CaseFile() {
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Background />
-      <Journey />
-      <RegisterExtract />
-      <DnexLabel />
-      <CaseFile />
-      <PartnerBand stamp />
+      <Opening />
+      <Aperture name="home-hero" alt="A glass serum bottle on a white stand against a warm beige wall">
+        <div className="container-x pb-8 sm:pb-12">
+          <p className="ml-auto max-w-sm bg-white/85 p-5 text-[0.95rem] text-ink backdrop-blur-sm sm:p-6">
+            Registered with the NMRA, distributed nationwide and recommended by leading Sri Lankan dermatologists.
+          </p>
+        </div>
+      </Aperture>
+      <Introduction />
+      <Brands />
+      <Services />
+      <Dnex />
+      <Cosrx />
+      <PartnerInvite />
     </>
   );
 }

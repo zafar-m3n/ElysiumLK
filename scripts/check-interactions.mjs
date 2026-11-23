@@ -23,10 +23,10 @@ try {
   desk.on("pageerror", (e) => errors.push(e.message));
   desk.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await desk.goto(base + "/", { waitUntil: "networkidle" });
-  await desk.getByRole("button", { name: /Contact Ayub Khan/ }).hover();
+  await desk.getByRole("button", { name: /Ayub Khan/ }).hover();
   check("director popover shows on hover", await desk.getByRole("link", { name: "+94 743 115 383" }).first().isVisible());
   await desk.mouse.move(10, 600);
-  await desk.getByRole("button", { name: /Contact Raisul Haq/ }).focus();
+  await desk.getByRole("button", { name: /Raisul Haq/ }).focus();
   check("director popover shows on keyboard focus", await desk.getByRole("link", { name: "elysiumglobal.raisulhaq@gmail.com" }).first().isVisible());
   await desk.keyboard.press("Escape");
   await desk.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Brands" }).click();
@@ -40,28 +40,41 @@ try {
   check("D-NEX gallery switches photo", firstSrc !== newSrc);
   check("no hydration or runtime errors", errors.length === 0, errors.join(" | "));
 
-  // Signature moment: the route draws with scroll and stamps ink when reached
+  // Navbar: brands panel, and the bar slimming with an orange line on scroll
   await desk.goto(base + "/", { waitUntil: "networkidle" });
-  await desk.waitForTimeout(300);
-  const state = () =>
-    desk.evaluate(() => ({
-      route: Number(getComputedStyle(document.querySelector('[aria-labelledby="journey-title"]')).getPropertyValue("--route")),
-      inked: document.querySelectorAll('[aria-labelledby="journey-title"] .stamp[data-state="inked"]').length,
-    }));
-  const atTop = await state();
-  check("route starts undrawn with stamps waiting", atTop.route < 0.05 && atTop.inked === 0, JSON.stringify(atTop));
-  await desk.evaluate(() => document.querySelectorAll('[aria-labelledby="journey-title"] ol > li')[1].scrollIntoView({ block: "center" }));
+  await desk.getByRole("button", { name: "Show all brands" }).click();
+  check("brands panel opens from the navbar", await desk.locator("header").getByRole("link", { name: "All brands" }).isVisible());
+  await desk.keyboard.press("Escape");
+  await desk.waitForTimeout(600);
+  check("brands panel closes with Escape", !(await desk.locator("header").getByRole("link", { name: "All brands" }).isVisible()));
+  const barAtTop = await desk.evaluate(() => document.querySelector("header").getBoundingClientRect().height);
+  await desk.mouse.wheel(0, 600);
+  await desk.waitForTimeout(900);
+  const barScrolled = await desk.evaluate(() => document.querySelector("header").getBoundingClientRect().height);
+  check("navbar slims down on scroll", barScrolled < barAtTop - 20, `${barAtTop} -> ${barScrolled}`);
+
+  // Signature moment: the aperture opens the hero photo with scroll
+  await desk.evaluate(() => window.scrollTo(0, 0));
   await desk.waitForTimeout(400);
-  const mid = await state();
-  check("route part-drawn mid-way with some stamps inked", mid.route > 0.1 && mid.route < 0.9 && mid.inked >= 1 && mid.inked < 4, JSON.stringify(mid));
-  await desk.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const p = () => desk.evaluate(() => Number(document.querySelector('[aria-label="Introduction"]').style.getPropertyValue("--p")));
+  const p0 = await p();
+  await desk.evaluate(() => {
+    const s = document.querySelector('[aria-label="Introduction"]');
+    window.scrollTo(0, s.offsetTop + (s.offsetHeight - innerHeight) * 0.4);
+  });
   await desk.waitForTimeout(400);
-  const end = await state();
-  check("route fully drawn and all stamps inked at the end", end.route === 1 && end.inked === 4, JSON.stringify(end));
+  const p1 = await p();
+  await desk.evaluate(() => {
+    const s = document.querySelector('[aria-label="Introduction"]');
+    window.scrollTo(0, s.offsetTop + s.offsetHeight);
+  });
+  await desk.waitForTimeout(400);
+  const p2 = await p();
+  check("aperture starts framed, opens part-way, then fully", p0 < 0.05 && p1 > 0.2 && p1 < 0.9 && p2 === 1, `${p0} / ${p1} / ${p2}`);
   const reduced = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
   await reduced.goto(base + "/", { waitUntil: "networkidle" });
-  const rm = await reduced.evaluate(() => document.querySelectorAll('.stamp[data-state="inked"]').length);
-  check("with reduced motion, stamps are shown inked straight away", rm >= 4, String(rm));
+  const rp = await reduced.evaluate(() => document.querySelector('[aria-label="Introduction"]').style.getPropertyValue("--p"));
+  check("with reduced motion, the photo is shown fully open", rp === "1", rp);
   await reduced.close();
 
   // Head tags on a pre-rendered page (what WhatsApp/Facebook/LinkedIn read)
@@ -70,7 +83,7 @@ try {
   check("D-NEX page has its own og:title", og("og:title")?.startsWith("D-NEX Vitamin D3"), og("og:title"));
   check("D-NEX page has its own og:image", og("og:image")?.endsWith("/og/d-nex.jpg"), og("og:image"));
   check("D-NEX page has Product structured data", html.includes('"@type":"Product"'));
-  check("page HTML contains rendered content (not empty shell)", html.includes("Supplement Facts"));
+  check("page HTML contains rendered content (not empty shell)", html.includes("Product details"));
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
   check("sitemap lists 8 pages", (sitemap.match(/<loc>/g) || []).length === 8);
 
@@ -78,12 +91,12 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });
   const phone = await ctx.newPage();
   await phone.goto(base + "/", { waitUntil: "networkidle" });
-  await phone.getByRole("button", { name: "Open menu" }).tap();
-  check("mobile menu opens", await phone.locator("#mobile-menu").isVisible());
-  await phone.locator("#mobile-menu").getByRole("link", { name: "Contact" }).tap();
+  await phone.getByRole("button", { name: "Menu" }).tap();
+  check("mobile menu opens", await phone.locator("#site-menu").isVisible());
+  await phone.locator("#site-menu").getByRole("link", { name: "Contact" }).tap();
   await phone.waitForURL("**/contact");
-  await phone.locator("#mobile-menu").waitFor({ state: "hidden", timeout: 3000 }).catch(() => {});
-  check("mobile menu closes after navigating", !(await phone.locator("#mobile-menu").isVisible()));
+  await phone.locator("#site-menu").waitFor({ state: "hidden", timeout: 3000 }).catch(() => {});
+  check("mobile menu closes after navigating", !(await phone.locator("#site-menu").isVisible()));
 
   await phone.goto(base + "/contact?topic=d-nex", { waitUntil: "networkidle" });
   const msg = await phone.locator("#message").inputValue();

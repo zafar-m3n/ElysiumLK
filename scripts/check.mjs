@@ -95,7 +95,7 @@ for (const vp of viewports) {
           .slice(0, 3)
           .map((el) => `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)}`),
         brokenImages: [...document.images]
-          .filter((i) => i.checkVisibility() && (!i.complete || i.naturalWidth === 0))
+          .filter((i) => i.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && (!i.complete || i.naturalWidth === 0))
           .map((i) => i.currentSrc || i.src),
         h1: document.querySelectorAll("h1").length,
         title: document.title,
@@ -114,6 +114,8 @@ for (const vp of viewports) {
     if (expected === 200 && !report.canonical) issues.push("missing canonical");
 
     if (onlyShots) {
+      // Render deferred sections so the full-page capture shows everything.
+      await page.addStyleTag({ content: ".defer-render{content-visibility:visible!important}" });
       const file = `${vp.name}${path === "/" ? "-home" : path.replace(/\//g, "-")}.png`;
       await page.screenshot({ path: join(shots, file), fullPage: true });
     }

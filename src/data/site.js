@@ -36,14 +36,19 @@ export const directors = [
 
 export const telHref = (phone) => `tel:${phone.replace(/[^+\d]/g, "")}`;
 
-export const nav = [
-  { to: "/brands", label: "Brands" },
+export const navLeft = [
+  { to: "/brands", label: "Brands", panel: "brands" },
+  { to: "/products/d-nex-vitamin-d3-k2", label: "D-NEX" },
   { to: "/services", label: "Services" },
+];
+
+export const navRight = [
   { to: "/cosrx-success-story", label: "COSRX story" },
   { to: "/divisions", label: "Divisions" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ];
+
+export const nav = [...navLeft, ...navRight, { to: "/contact", label: "Contact" }];
 
 export const cosrxSocials = [
   { label: "Instagram", handle: "@cosrx_srilanka", href: "https://instagram.com/cosrx_srilanka", icon: "instagram" },

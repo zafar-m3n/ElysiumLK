@@ -1,45 +1,21 @@
 import { Link } from "react-router-dom";
 import { company, directors, nav, telHref } from "@/data/site";
-import { Stamp } from "./Stamp";
 
 export default function Footer() {
   return (
-    <footer className="on-harbour bg-harbour text-on-harbour-soft">
-      <div className="container-x pb-10 pt-16 md:pt-20">
-        <div className="doc-head">
-          <span>{company.legalName}</span>
-          <span className="ref">Colombo, Sri Lanka</span>
-        </div>
-
-        <div className="grid gap-12 pt-12 md:grid-cols-12">
+    <footer className="on-orange bg-orange text-ink">
+      <div className="container-x pb-10 pt-20 md:pt-28">
+        <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <img
-              src="/img/logo-light-240.webp"
-              srcSet="/img/logo-light-240.webp 1x, /img/logo-light-480.webp 2x"
-              width="240"
-              height="87"
-              alt="Elysium Global Holding"
-              loading="lazy"
-              className="h-12 w-auto"
-            />
-            <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
-              Importer, distributor and brand builder for international skincare, dermatology and health brands in Sri
-              Lanka, and home of D-NEX Vitamin D3 &amp; K2.
+            <p className="font-display text-[clamp(1.9rem,1.4rem+1.6vw,2.8rem)] leading-[1.1] text-white">
+              Importer, distributor and brand builder for international skincare and health brands in Sri Lanka.
             </p>
-            <Stamp
-              top="Registered in"
-              bottom="Since 2016"
-              center="Colombo"
-              sub="Sri Lanka"
-              rotate={-12}
-              size={120}
-              className="mt-10 !text-stamp-light"
-            />
+            <p className="mt-6 max-w-sm">Home of D-NEX Vitamin D3 &amp; K2. Part of a family-run Colombo group.</p>
           </div>
 
-          <nav aria-label="Footer" className="md:col-span-2">
-            <h2 className="field-label">Pages</h2>
-            <ul className="mt-4 space-y-2.5 text-[0.95rem]">
+          <nav aria-label="Footer" className="md:col-span-2 md:col-start-6">
+            <h2 className="meta font-semibold">Pages</h2>
+            <ul className="mt-4 space-y-2 text-[0.95rem]">
               <li>
                 <Link to="/" className="hover:text-white">
                   Home
@@ -48,24 +24,19 @@ export default function Footer() {
               {nav.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="hover:text-white">
-                    {item.label}
+                    {item.label === "D-NEX" ? "D-NEX Vitamin D3 & K2" : item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/products/d-nex-vitamin-d3-k2" className="hover:text-white">
-                  D-NEX Vitamin D3 &amp; K2
-                </Link>
-              </li>
             </ul>
           </nav>
 
           <div className="md:col-span-3">
-            <h2 className="field-label">Directors</h2>
+            <h2 className="meta font-semibold">Directors</h2>
             <ul className="mt-4 space-y-5 text-[0.95rem]">
               {directors.map((d) => (
                 <li key={d.id}>
-                  <p className="text-on-harbour">{d.name}</p>
+                  <p className="font-semibold">{d.name}</p>
                   <a href={telHref(d.phone)} className="tabular block hover:text-white">
                     {d.phone}
                   </a>
@@ -77,9 +48,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
-            <h2 className="field-label">Office</h2>
-            <address className="mt-4 text-[0.95rem] not-italic leading-relaxed">
+          <div className="md:col-span-2">
+            <h2 className="meta font-semibold">Office</h2>
+            <address className="mt-4 text-[0.95rem] not-italic">
               {company.address.lines.map((l) => (
                 <span key={l} className="block">
                   {l}
@@ -90,11 +61,19 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-harbour-rule pt-6 text-sm sm:flex-row sm:justify-between">
+        {/* The house name, set as one line across the full width. */}
+        <p
+          aria-hidden
+          className="font-display mt-20 select-none whitespace-nowrap text-center text-[clamp(1.9rem,7.4vw,7.4rem)] leading-none tracking-[-0.03em] text-white"
+        >
+          Elysium Global Holding
+        </p>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-ink/25 pt-6 text-sm sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {company.legalName}. All rights reserved.
           </p>
-          <p>From Seoul to the shelf, since {company.founded}.</p>
+          <p>Colombo, Sri Lanka</p>
         </div>
       </div>
     </footer>

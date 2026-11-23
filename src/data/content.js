@@ -53,46 +53,6 @@ export const process = [
   },
 ];
 
-// The four checkpoints on the home page route.
-export const checkpoints = [
-  {
-    title: "Registered",
-    body: "Every brand and every SKU is registered with the National Medicines Regulatory Authority before it is sold, so customers and clinicians can trust what is on the shelf.",
-    fields: [
-      ["Authority", "NMRA, Sri Lanka"],
-      ["Covers", "Brand and each SKU"],
-    ],
-    stamp: { center: "Registered", sub: "NMRA" },
-  },
-  {
-    title: "Quality checked",
-    body: "Fully compliant quality management systems keep product quality and efficacy consistent from import to shelf.",
-    fields: [
-      ["System", "Quality management (QMS)"],
-      ["Checks", "Quality and efficacy"],
-    ],
-    stamp: { center: "Quality", sub: "QMS checked" },
-  },
-  {
-    title: "Distributed",
-    body: "Our sales team supplies pharmacies, hospitals, skin clinics and retailers across the country through a dependable supply chain.",
-    fields: [
-      ["Coverage", "Nationwide"],
-      ["Supplied to", "Pharmacies, hospitals, clinics"],
-    ],
-    stamp: { center: "Dispatched", sub: "Nationwide" },
-  },
-  {
-    title: "On the shelf",
-    body: "Then we build demand: social media, influencers and SEO alongside print and events, and dermatologists who recommend our brands to their patients.",
-    fields: [
-      ["Sold through", "Pharmacies, clinics, malls, online"],
-      ["Demand from", "Social, events, dermatologists"],
-    ],
-    stamp: { center: "On shelf", sub: "Sri Lanka" },
-  },
-];
-
 export const strengths = [
   {
     title: "Regulatory know-how",

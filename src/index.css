@@ -1,63 +1,49 @@
-@import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/barlow-condensed/latin-500.css";
-@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource-variable/bodoni-moda/opsz.css";
 @import "@fontsource-variable/manrope";
 @import "tailwindcss";
 
-/*
-  "Seoul to the Shelf" (see DESIGN.md).
-  Paper and sheet surfaces, blue-black press ink, harbour night,
-  and stamp orange used as ink only.
-*/
+/* "Maison" (see DESIGN.md): white and pearl, ink, and the house orange. */
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-cond: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-serif: "Bodoni Moda Variable", "Didot", "Bodoni 72", ui-serif, Georgia, serif;
 
-  --color-paper: #f6f6f3;
-  --color-sheet: #ffffff;
-  --color-carbon: #eceeec;
-  --color-ink: #16202a;
-  --color-ink-soft: #47525b;
-  --color-mute: #5d666d;
-  --color-rule: #cfd4d2;
-  --color-rule-strong: #aab2b0;
-  --color-harbour: #1c2b30;
-  --color-harbour-2: #243840;
-  --color-harbour-rule: #375058;
-  --color-on-harbour: #e8eeee;
-  --color-on-harbour-soft: #aebbbe;
-  --color-stamp: #d0491b; /* graphic ink: stamps, route, marks */
-  --color-stamp-ink: #b9411a; /* small text and filled buttons */
-  --color-stamp-deep: #9c3613;
-  --color-stamp-light: #f2875a; /* ink on harbour */
-  --color-sand: #ecdfcd;
+  --color-white: #ffffff;
+  --color-pearl: #f3f2ef;
+  --color-ink: #14161a;
+  --color-ink-soft: #45494f;
+  --color-mute: #5c6066;
+  --color-hair: #e2e1dc;
+  --color-hair-strong: #c9c8c2;
+  --color-orange: #ec5a24;
+  --color-orange-ink: #c4441a;
+  --color-orange-deep: #a9380f;
+  --color-orange-soft: #fbe3d8;
 
-  --text-display: clamp(3.1rem, 1rem + 6.6vw, 7.75rem);
-  --text-display--line-height: 0.94;
-  --text-title: clamp(2.2rem, 1.4rem + 2.8vw, 3.9rem);
-  --text-title--line-height: 1.02;
-  --text-lead: clamp(1.12rem, 1.02rem + 0.45vw, 1.38rem);
-  --text-lead--line-height: 1.55;
+  --text-display: clamp(2.9rem, 1.1rem + 6vw, 7.6rem);
+  --text-display--line-height: 1;
+  --text-title: clamp(2.2rem, 1.3rem + 3vw, 4.4rem);
+  --text-title--line-height: 1.04;
+  --text-lead: clamp(1.12rem, 1.02rem + 0.45vw, 1.4rem);
+  --text-lead--line-height: 1.6;
 
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cine: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
-    background: var(--color-paper);
-    scrollbar-color: var(--color-rule-strong) var(--color-paper);
+    scroll-padding-top: 7rem;
+    background: var(--color-white);
+    scrollbar-color: var(--color-hair-strong) var(--color-white);
   }
   body {
-    background: var(--color-paper);
+    background: var(--color-white);
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.65;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    caret-color: var(--color-stamp);
+    caret-color: var(--color-orange);
   }
   h1,
   h2,
@@ -68,23 +54,23 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-stamp) 26%, white);
+    background: var(--color-orange);
     color: var(--color-ink);
   }
   a {
-    text-underline-offset: 0.22em;
+    text-underline-offset: 0.25em;
     text-decoration-thickness: 1px;
   }
   :focus-visible {
-    outline: 2px solid var(--color-stamp);
+    outline: 2px solid var(--color-orange);
     outline-offset: 3px;
   }
-  .on-harbour :focus-visible {
-    outline-color: var(--color-stamp-light);
+  .on-orange :focus-visible {
+    outline-color: var(--color-ink);
   }
   table,
   .tabular {
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums lining-nums;
   }
   img {
     color: transparent;
@@ -94,166 +80,111 @@
 @layer components {
   .container-x {
     width: 100%;
-    max-width: 84rem;
+    max-width: 88rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 0.5rem + 3.2vw, 3rem);
+    padding-inline: clamp(1.25rem, 0.4rem + 3.6vw, 3.5rem);
   }
 
+  /* Bodoni at display optical size: thin hairlines, dramatic contrast. */
   .font-display {
     font-family: var(--font-serif);
     font-weight: 400;
-    letter-spacing: -0.012em;
+    font-optical-sizing: auto; /* hairlines thin out only as the type grows */
+    letter-spacing: -0.02em;
+  }
+  .font-display-text {
+    font-family: var(--font-serif);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    letter-spacing: -0.005em;
   }
 
-  /* Condensed field type: dates, origins, statuses, references. */
-  .field-label {
-    font-family: var(--font-cond);
-    font-weight: 500;
-    font-size: 0.95rem;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
+  .meta {
+    font-size: 0.875rem;
+    line-height: 1.4;
     color: var(--color-mute);
   }
-  .field-value {
-    font-family: var(--font-cond);
-    font-weight: 600;
-    font-size: 1.35rem;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
+  .on-orange .meta {
     color: var(--color-ink);
-  }
-  .on-harbour .field-label {
-    color: var(--color-on-harbour-soft);
-  }
-  .on-harbour .field-value {
-    color: #fff;
-  }
-
-  /* A document surface: white sheet, hairline edge, soft paper shadow. */
-  .sheet {
-    background: var(--color-sheet);
-    box-shadow:
-      0 0 0 1px var(--color-rule),
-      0 1px 2px rgba(22, 32, 42, 0.05),
-      0 18px 40px -28px rgba(22, 32, 42, 0.35);
-  }
-
-  /* Header row of a document: title left, reference right, ruled below. */
-  .doc-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem 1.5rem;
-    border-bottom: 1.5px solid var(--color-ink);
-    padding-bottom: 0.6rem;
-    font-family: var(--font-cond);
-    font-weight: 600;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    color: var(--color-ink);
-  }
-  .doc-head .ref {
-    font-weight: 500;
-    color: var(--color-mute);
-  }
-  .on-harbour .doc-head {
-    border-color: var(--color-on-harbour);
-    color: var(--color-on-harbour);
-  }
-  .on-harbour .doc-head .ref {
-    color: var(--color-on-harbour-soft);
-  }
-
-  /* Ticket perforation along the bottom edge of a sheet. */
-  .perforated {
-    -webkit-mask:
-      radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 22px 100% repeat-x;
-    mask:
-      radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 22px 100% repeat-x;
-  }
-
-  /* Below-the-fold sections skip layout and paint until they near the viewport. */
-  .defer-render {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 900px;
   }
 
   .link {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
-    transition: text-decoration-color 0.2s ease;
+    text-decoration-color: var(--color-orange);
+    text-decoration-thickness: 1.5px;
+    transition:
+      color 0.25s ease,
+      text-decoration-color 0.25s ease;
   }
   .link:hover {
-    text-decoration-color: currentColor;
+    color: var(--color-orange-ink);
+  }
+  .on-orange .link {
+    text-decoration-color: var(--color-ink);
+  }
+  .on-orange .link:hover {
+    color: var(--color-white);
   }
 
   .btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0.7rem 1.4rem;
-    border-radius: 2px;
-    font-family: var(--font-cond);
+    min-height: 3.1rem;
+    padding: 0.8rem 1.7rem;
+    border-radius: 999px;
     font-weight: 600;
-    font-size: 1.15rem;
-    letter-spacing: 0.03em;
-    line-height: 1.1;
+    font-size: 0.97rem;
+    line-height: 1.2;
     transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s var(--ease-out-expo);
-  }
-  .btn:active {
-    transform: translateY(1px);
+      background-color 0.3s var(--ease-cine),
+      color 0.3s var(--ease-cine),
+      border-color 0.3s var(--ease-cine);
   }
   .btn-primary {
-    background: var(--color-stamp-ink);
-    color: #fff;
+    background: var(--color-ink);
+    color: var(--color-white);
   }
   .btn-primary:hover {
-    background: var(--color-stamp-deep);
+    background: var(--color-orange);
+    color: var(--color-ink);
   }
   .btn-secondary {
-    border: 1.5px solid var(--color-ink);
+    border: 1px solid var(--color-ink);
     color: var(--color-ink);
   }
   .btn-secondary:hover {
+    border-color: var(--color-orange);
+    background: var(--color-orange);
+  }
+  .on-orange .btn-primary:hover {
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+  .on-orange .btn-secondary:hover {
     background: var(--color-ink);
-    color: var(--color-paper);
-  }
-  .on-harbour .btn-secondary {
-    border-color: var(--color-on-harbour);
-    color: var(--color-on-harbour);
-  }
-  .on-harbour .btn-secondary:hover {
-    background: var(--color-on-harbour);
-    color: var(--color-harbour);
+    border-color: var(--color-ink);
+    color: var(--color-white);
   }
 
-  /* Form fields set like the lines of a declaration form. */
   .field {
     display: block;
     width: 100%;
     border: 0;
-    border-bottom: 1.5px solid var(--color-rule-strong);
+    border-bottom: 1px solid var(--color-hair-strong);
     background: transparent;
-    padding: 0.55rem 0 0.6rem;
+    padding: 0.6rem 0 0.7rem;
     font-size: 1.05rem;
     color: var(--color-ink);
     border-radius: 0;
-    transition:
-      border-color 0.2s ease,
-      background-color 0.2s ease;
+    transition: border-color 0.25s ease;
   }
   textarea.field {
-    border: 1.5px solid var(--color-rule-strong);
-    padding: 0.75rem 0.85rem;
-    background: var(--color-paper);
+    border: 1px solid var(--color-hair-strong);
+    padding: 0.8rem 0.9rem;
   }
   .field::placeholder {
     color: var(--color-mute);
@@ -263,40 +194,55 @@
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-stamp-ink);
-    background: color-mix(in oklab, var(--color-stamp) 5%, transparent);
+    border-color: var(--color-orange);
+    box-shadow: 0 1px 0 0 var(--color-orange);
+  }
+  textarea.field:focus {
+    box-shadow: 0 0 0 1px var(--color-orange);
   }
   .field:user-invalid {
     border-color: #b42318;
   }
 
-  /* Stamps: an outline until reached, then the ink presses in. */
-  .stamp {
-    color: var(--color-stamp);
-  }
-  .stamp .stamp-ink {
-    transition:
-      opacity 0.5s var(--ease-out-expo),
-      transform 0.6s var(--ease-out-expo);
-    transform-origin: center;
-    transform-box: fill-box;
-  }
-  .stamp[data-state="pending"] .stamp-ink {
-    opacity: 0;
-    transform: scale(1.18) rotate(-6deg);
-  }
-  .stamp[data-state="pending"] .stamp-outline {
-    opacity: 1;
-  }
-  .stamp .stamp-outline {
-    opacity: 0;
-    transition: opacity 0.4s ease;
+  /* Below-the-fold sections skip layout and paint until they near the viewport. */
+  .defer-render {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stamp .stamp-ink,
-  .stamp .stamp-outline {
-    transition: none;
+/* Cinematic photo reveal. Only armed by JS for photos still below the fold. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal="armed"] {
+    clip-path: inset(18% 0 0 0);
+  }
+  .reveal[data-reveal="armed"] img {
+    transform: scale(1.12);
+  }
+  .reveal[data-reveal] {
+    transition: clip-path 1.4s var(--ease-cine);
+  }
+  .reveal[data-reveal] img {
+    transition: transform 1.8s var(--ease-cine);
+  }
+
+  .hero-rise > * {
+    animation: rise 1.2s var(--ease-cine) both;
+  }
+  .hero-rise > *:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .hero-rise > *:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.2;
+    transform: translateY(0.9rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
