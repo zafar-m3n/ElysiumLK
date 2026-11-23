@@ -1,16 +1,33 @@
-# React + Vite
+# Elysium Global Holding website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + Vite + Tailwind CSS v4, with React Router. Every page is pre-rendered to static HTML at build time, so search engines and link previews (WhatsApp, Facebook, LinkedIn, X, iMessage) see each page's own title, description and image.
 
-Currently, two official plugins are available:
+## Commands
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server with hot reload |
+| `npm run build` | Optimise images, build, and pre-render every page into `dist/` |
+| `npm run preview` | Serve `dist/` locally the way Vercel does (http://localhost:4173) |
+| `npm test` | Playwright: every page at phone, tablet, laptop and wide sizes (status, errors, overflow, images, SEO tags); screenshots go to `screenshots/` |
+| `node scripts/check-interactions.mjs` | Playwright: menus, popovers, gallery and contact form (the form send is mocked) |
+| `npm run lint` | ESLint |
 
-## React Compiler
+## Where things live
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `src/data/site.js`: company details, directors' contacts, office address, navigation
+- `src/data/content.js`: brands, story, services, divisions, D-NEX product copy
+- `src/data/seo.js`: each page's title, description, preview image and structured data
+- `src/pages/`: one file per page; `src/components/`: header, footer and shared blocks
+- `src/index.css`: design tokens (colours, type, spacing) and base styles
 
-## Expanding the ESLint configuration
+## Images
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Originals live in `src/assets/images/` (e.g. `home-hero.webp`). `scripts/images.mjs` creates the responsive sizes in `public/img/` and the 1200×630 link-preview images in `public/og/`. It skips files that already exist; to replace a photo, overwrite the original and run `node scripts/images.mjs --force`.
+
+## Deployment (Vercel)
+
+- `vercel.json` serves clean URLs (`/about` → `about.html`) and the custom 404 page.
+- Canonical URLs point to `https://elysium.lk` (override with `CANONICAL_URL`).
+- Link-preview image URLs use Vercel's production domain on production builds and the deployment URL on preview builds (override with `SITE_URL`). Preview builds are marked `noindex`.
+- The contact form needs `VITE_CONTACT_ACCESS_KEY` (Web3Forms) set in the Vercel project's environment variables.

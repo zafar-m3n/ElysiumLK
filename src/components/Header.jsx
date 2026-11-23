@@ -1,265 +1,210 @@
-import React, { useState, useEffect } from "react";
-import Icon from "@/components/ui/Icon";
-import Tooltip from "@/components/ui/Tooltip";
-import AnimatedContent from "@/components/ui/AnimatedContent";
-import useWidth from "@/hooks/useWidth";
-import logo from "@/assets/logo.png";
+import { useEffect, useId, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Mail, Menu, Phone, X } from "lucide-react";
+import { directors, nav, telHref } from "@/data/site";
 
-const Header = () => {
-  const { width, breakpoints } = useWidth();
-  const isMobile = width < breakpoints.md;
-  const [isOpen, setIsOpen] = useState(false);
-  const [currentSection, setCurrentSection] = useState("");
-  const [openSubMenu, setOpenSubMenu] = useState("");
+function Logo() {
+  return (
+    <Link to="/" className="flex shrink-0 items-center" aria-label="Elysium Global Holding, home">
+      <img
+        src="/img/logo-240.webp"
+        srcSet="/img/logo-240.webp 1x, /img/logo-480.webp 2x"
+        width="240"
+        height="86"
+        alt="Elysium Global Holding"
+        className="h-11 w-auto sm:h-12"
+      />
+    </Link>
+  );
+}
 
-  const menuItems = [
-    { label: "Mission & Values", id: "mission" },
-    { label: "Our Story", id: "story" },
-    { label: "Services", id: "services" },
-    { label: "Contact", id: "contact" },
-    {
-      label: "More",
-      children: [
-        { label: "Health Supplements", id: "health-supplements" },
-        { label: "Divisions", id: "divisions" },
-        { label: "Partners", id: "partners" },
-        { label: "COSRX Success", id: "cosrxSuccess" },
-      ],
-    },
-  ];
-
-  const handleScroll = () => {
-    const scrollPosition = window.scrollY;
-
-    menuItems.forEach((item) => {
-      const sections = item.children ? item.children : [item];
-
-      sections.forEach((subItem) => {
-        const section = document.getElementById(subItem.id);
-
-        if (section) {
-          const sectionTop = section.offsetTop;
-          const sectionHeight = section.offsetHeight;
-
-          if (scrollPosition >= sectionTop - 50 && scrollPosition < sectionTop + sectionHeight - 50) {
-            setCurrentSection(subItem.id);
-          }
-        }
-      });
-    });
-  };
+// Quick contact for a director: shows name, phone and email on hover, focus or tap.
+function DirectorContact({ person }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const id = useId();
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    if (!open) return;
+    const onDown = (e) => ref.current && !ref.current.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/90 shadow-sm backdrop-blur-lg">
-      <div className="mx-auto flex max-w-7xl items-center justify-between border-b border-gray-300 px-4 py-2 sm:px-6 md:border-0 lg:px-8">
-        <AnimatedContent
-          distance={100}
-          direction="horizontal"
-          reverse={isMobile ? false : true}
-          config={{ tension: 50, friction: 25 }}
-          initialOpacity={0}
-          animateOpacity
-          scale={1}
-          threshold={0.1}
-        >
-          <div className="flex items-center">
-            <a href="/" aria-label="Go to homepage">
-              <img src={logo} alt="Elysium Global Holdings logo" className="h-20 w-auto cursor-pointer" />
-            </a>
-          </div>
-        </AnimatedContent>
-
-        <AnimatedContent
-          distance={100}
-          direction="vertical"
-          reverse={false}
-          config={{ tension: 50, friction: 25 }}
-          initialOpacity={0}
-          animateOpacity
-          scale={1}
-          threshold={0.1}
-        >
-          <div className="hidden flex-1 items-center justify-center space-x-8 font-medium text-black lg:flex">
-            {menuItems.map((item) =>
-              item.children ? (
-                <div key={item.label} className="group relative">
-                  <span className="flex cursor-pointer items-center gap-1 hover:text-orange-500">
-                    {item.label}
-                    <Icon icon="heroicons:chevron-down" width={16} />
-                  </span>
-
-                  <div className="invisible absolute left-0 top-full z-50 mt-2 min-w-52 translate-y-2 rounded border border-orange-500 bg-white py-2 opacity-0 shadow-lg transition-all duration-300 ease-in-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                    {item.children.map((sub) => (
-                      <a
-                        key={sub.id}
-                        href={`#${sub.id}`}
-                        className={`block px-4 py-2 hover:bg-orange-100 ${
-                          currentSection === sub.id ? "text-orange-500" : "text-black"
-                        }`}
-                      >
-                        {sub.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className={`hover:text-orange-500 ${currentSection === item.id ? "text-orange-500" : "text-black"}`}
-                >
-                  {item.label}
-                </a>
-              ),
-            )}
-          </div>
-        </AnimatedContent>
-
-        <AnimatedContent
-          distance={100}
-          direction="horizontal"
-          reverse={false}
-          config={{ tension: 50, friction: 25 }}
-          initialOpacity={0}
-          animateOpacity
-          scale={1}
-          threshold={0.1}
-        >
-          <div className="hidden items-center space-x-6 text-black lg:flex">
-            <Tooltip
-              content={
-                <>
-                  <strong>Ayub Khan</strong>
-                  <br />
-                  +94 743 115 383
-                  <br />
-                  elysiumglobal.ayubk@gmail.com
-                </>
-              }
-            >
-              <Icon
-                icon="mdi:user"
-                width={36}
-                className="cursor-pointer rounded bg-orange-500 p-2 text-white transition-all duration-300 hover:p-1"
-              />
-            </Tooltip>
-
-            <Tooltip
-              content={
-                <>
-                  <strong>Raisul Haq</strong>
-                  <br />
-                  +94 772 482 238
-                  <br />
-                  elysiumglobal.raisulhaq@gmail.com
-                </>
-              }
-            >
-              <Icon
-                icon="mdi:user"
-                width={36}
-                className="cursor-pointer rounded bg-orange-500 p-2 text-white transition-all duration-300 hover:p-1"
-              />
-            </Tooltip>
-          </div>
-
-          <div className="lg:hidden">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-orange-500" aria-label="Toggle menu">
-              <Icon icon={isOpen ? "mdi:close" : "mdi:menu"} width="28" />
-            </button>
-          </div>
-        </AnimatedContent>
-      </div>
-
+    <div
+      ref={ref}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => !ref.current.contains(e.relatedTarget) && setOpen(false)}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={`Contact ${person.name}, ${person.role}`}
+        onClick={() => setOpen((v) => !v)}
+        onFocus={() => setOpen(true)}
+        className="grid size-10 place-items-center rounded-full border border-line-strong bg-white text-[0.8rem] font-bold tracking-wide text-ink transition-colors hover:border-ink aria-expanded:border-ember-ink aria-expanded:bg-ember-ink aria-expanded:text-white"
+      >
+        {person.initials}
+      </button>
       <div
-        className={`space-y-4 overflow-hidden bg-white px-4 transition-all duration-500 ease-in-out lg:hidden ${
-          isOpen ? "max-h-125 pt-2 pb-4 opacity-100" : "max-h-0 opacity-0"
+        id={id}
+        role="group"
+        aria-label={`${person.name} contact details`}
+        className={`absolute right-0 top-full z-50 pt-3 transition-[opacity,translate] duration-200 ease-out ${
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        {menuItems.map((item) =>
-          item.children ? (
-            <div key={item.label}>
-              <div
-                onClick={() => setOpenSubMenu(openSubMenu === item.label ? "" : item.label)}
-                className="flex cursor-pointer items-center justify-between font-semibold text-black"
-              >
-                <span>{item.label}</span>
-
-                <Icon
-                  icon="heroicons:chevron-down"
-                  width="20"
-                  className={`transition-transform duration-300 ${openSubMenu === item.label ? "rotate-180" : ""}`}
-                />
-              </div>
-
-              <div
-                className={`ml-4 overflow-hidden transition-all duration-300 ease-in-out ${
-                  openSubMenu === item.label ? "visible mt-1 max-h-96 opacity-100" : "invisible max-h-0 opacity-0"
-                }`}
-              >
-                {item.children.map((sub) => (
-                  <a
-                    key={sub.id}
-                    href={`#${sub.id}`}
-                    onClick={() => {
-                      setIsOpen(false);
-                      setOpenSubMenu("");
-                    }}
-                    className={`block py-1 hover:text-orange-500 ${
-                      currentSection === sub.id ? "text-orange-500" : "text-black"
-                    }`}
-                  >
-                    {sub.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={() => setIsOpen(false)}
-              className={`block hover:text-orange-500 ${currentSection === item.id ? "text-orange-500" : "text-black"}`}
-            >
-              {item.label}
-            </a>
-          ),
-        )}
-
-        <div className="mt-4 flex flex-col space-y-4">
-          <div className="flex items-center space-x-3">
-            <Icon icon="mdi:user" width={36} className="shrink-0 rounded bg-orange-500 p-2 text-white" />
-
-            <div className="text-sm text-black">
-              <p className="font-semibold">Ayub Khan</p>
-              <p>+94 743 115 383</p>
-              <a href="mailto:elysiumglobal.ayubk@gmail.com" className="hover:text-orange-500">
-                elysiumglobal.ayubk@gmail.com
+        <div className="w-72 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-18px_rgba(27,33,36,0.35)]">
+          <p className="font-semibold text-ink">{person.name}</p>
+          <p className="text-sm text-mute">{person.role}, Elysium Global Holding</p>
+          <ul className="mt-4 space-y-2 text-sm">
+            <li>
+              <a href={telHref(person.phone)} className="flex items-center gap-2.5 text-ink-soft hover:text-ink">
+                <Phone aria-hidden size={16} className="text-ember-ink" strokeWidth={1.75} />
+                <span className="tabular">{person.phone}</span>
               </a>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <Icon icon="mdi:user" width={36} className="shrink-0 rounded bg-orange-500 p-2 text-white" />
-
-            <div className="text-sm text-black">
-              <p className="font-semibold">Raisul Haq</p>
-              <p>+94 772 482 238</p>
-              <a href="mailto:elysiumglobal.raisulhaq@gmail.com" className="hover:text-orange-500">
-                elysiumglobal.raisulhaq@gmail.com
+            </li>
+            <li>
+              <a href={`mailto:${person.email}`} className="flex items-center gap-2.5 [overflow-wrap:anywhere] text-ink-soft hover:text-ink">
+                <Mail aria-hidden size={16} className="shrink-0 text-ember-ink" strokeWidth={1.75} />
+                {person.email}
               </a>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
       </div>
-    </nav>
+    </div>
   );
-};
+}
 
-export default Header;
+const linkClass = ({ isActive }) =>
+  `relative whitespace-nowrap py-2 text-[0.95rem] font-medium transition-colors ${
+    isActive
+      ? "text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-ember"
+      : "text-ink-soft hover:text-ink"
+  }`;
+
+export default function Header() {
+  const { pathname } = useLocation();
+  // The menu is open only on the page where it was opened, so navigating closes it.
+  const [openOn, setOpenOn] = useState(null);
+  const menuOpen = openOn === pathname;
+  const setMenuOpen = (next) => setOpenOn((typeof next === "function" ? next(menuOpen) : next) ? pathname : null);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setOpenOn(null);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-line bg-porcelain/90 backdrop-blur-md supports-[backdrop-filter]:bg-porcelain/80">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <div className="container-x flex h-18 items-center justify-between gap-4 sm:h-20 xl:gap-6">
+        <Logo />
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-5 xl:gap-7">
+            {nav.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to} className={linkClass}>
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-2.5 lg:flex">
+          {directors.map((d) => (
+            <DirectorContact key={d.id} person={d} />
+          ))}
+          <Link to="/contact?topic=partnership" className="btn btn-primary ml-2 !min-h-10 whitespace-nowrap !px-5 !py-2 text-sm">
+            Partner with us
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          className="-mr-2 grid size-11 place-items-center rounded-full text-ink lg:hidden"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          {menuOpen ? <X aria-hidden size={26} strokeWidth={1.6} /> : <Menu aria-hidden size={26} strokeWidth={1.6} />}
+        </button>
+      </div>
+    </header>
+
+      {/* Outside <header>: its backdrop blur would otherwise trap this fixed panel inside the bar. */}
+      <div
+        id="mobile-menu"
+        hidden={!menuOpen}
+        className="fixed inset-x-0 bottom-0 top-18 z-40 overflow-y-auto border-t border-line bg-porcelain sm:top-20 lg:hidden"
+      >
+        <div className="container-x flex min-h-full flex-col py-6">
+          <nav aria-label="Mobile">
+            <ul className="divide-y divide-line border-b border-line">
+              <li>
+                <NavLink to="/" end className="block py-4 font-display text-3xl text-ink">
+                  Home
+                </NavLink>
+              </li>
+              {nav.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) =>
+                      `block py-4 font-display text-3xl ${isActive ? "text-ember-ink" : "text-ink"}`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {directors.map((d) => (
+              <div key={d.id}>
+                <p className="font-semibold">{d.name}</p>
+                <p className="text-sm text-mute">{d.role}</p>
+                <a href={telHref(d.phone)} className="mt-2 flex items-center gap-2.5 text-ink-soft">
+                  <Phone aria-hidden size={16} className="text-ember-ink" strokeWidth={1.75} />
+                  <span className="tabular">{d.phone}</span>
+                </a>
+                <a href={`mailto:${d.email}`} className="mt-1 flex items-center gap-2.5 [overflow-wrap:anywhere] text-ink-soft">
+                  <Mail aria-hidden size={16} className="shrink-0 text-ember-ink" strokeWidth={1.75} />
+                  {d.email}
+                </a>
+              </div>
+            ))}
+          </div>
+
+          <Link to="/contact?topic=partnership" className="btn btn-primary mt-auto w-full sm:w-auto sm:self-start">
+            Partner with us
+          </Link>
+        </div>
+      </div>
+    </>
+  );
+}
