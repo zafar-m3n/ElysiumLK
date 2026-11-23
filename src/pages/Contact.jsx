@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
-import Picture from "@/components/Picture";
+import { DocHead } from "@/components/Blocks";
+import { Stamp } from "@/components/Stamp";
 import { company, directors, telHref } from "@/data/site";
 
 const topics = {
@@ -22,8 +23,8 @@ const topics = {
 function Field({ id, label, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
-        {label} <span className="font-normal text-mute">(required)</span>
+      <label htmlFor={id} className="field-label block">
+        {label}
       </label>
       {children}
     </div>
@@ -63,8 +64,8 @@ function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-xl bg-white p-8 ring-1 ring-line outline-none">
-        <CheckCircle2 aria-hidden className="text-ember-ink" size={32} strokeWidth={1.6} />
+      <div ref={statusRef} tabIndex={-1} role="status" className="outline-none">
+        <CheckCircle2 aria-hidden className="text-stamp-ink" size={32} strokeWidth={1.6} />
         <h2 className="font-display mt-4 text-4xl text-ink">Message sent</h2>
         <p className="mt-3 text-ink-soft">
           Thank you. Your message has been sent successfully, and one of our directors will get back to you shortly.
@@ -126,7 +127,7 @@ function ContactForm() {
       </Field>
 
       {status === "error" && (
-        <p ref={statusRef} tabIndex={-1} role="alert" className="rounded-lg bg-[#fdecea] p-4 text-sm text-[#8a1c12] outline-none">
+        <p ref={statusRef} tabIndex={-1} role="alert" className="border-l-0 bg-[#fdecea] p-4 text-sm text-[#8a1c12] outline-none">
           Your message couldn't be sent. Check your connection and try again, or email{" "}
           <a className="link font-semibold" href={`mailto:${directors[0].email}`}>
             {directors[0].email}
@@ -148,45 +149,42 @@ export default function Contact() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-sand">
-        <Picture
-          name="texture-band"
-          alt=""
-          priority
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_50%] opacity-70"
-        />
-        <div className="container-x pb-14 pt-20 sm:pt-28 md:pb-20">
-          <h1 className="font-display max-w-[14ch] text-display text-ink">Talk to Elysium</h1>
-          <p className="mt-6 max-w-[50ch] text-lead text-ink">
+      <section className="container-x pt-8 sm:pt-10">
+        <DocHead title="Intake declaration" refText="Elysium Global Holding, Colombo" />
+        <div className="grid gap-8 pt-10 lg:grid-cols-12 lg:items-end lg:pt-14">
+          <h1 className="font-display text-display text-ink lg:col-span-7">Talk to Elysium</h1>
+          <p className="max-w-[48ch] text-lead text-ink-soft lg:col-span-5 lg:pb-3">
             Bringing a brand to Sri Lanka, stocking our products, or asking about D-NEX? Send us a message or contact a
             director directly.
           </p>
         </div>
       </section>
 
-      <section className="container-x grid items-start gap-14 py-16 md:py-24 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <h2 className="font-display mb-8 text-4xl text-ink">Send us a message</h2>
-          <ContactForm />
+      <section className="container-x grid items-start gap-10 py-14 md:py-20 lg:grid-cols-12">
+        <div className="sheet p-6 sm:p-10 lg:col-span-7">
+          <DocHead title="Send us a message" refText="All fields required" />
+          <div className="pt-8">
+            <ContactForm />
+          </div>
         </div>
 
         <aside className="grid gap-8 lg:col-span-5" aria-label="Contact details">
-          <div className="rounded-xl bg-white p-6 ring-1 ring-line sm:p-8">
-            <h2 className="font-display text-4xl text-ink">Our team</h2>
-            <ul className="mt-6 divide-y divide-line">
+          <div className="sheet p-6 sm:p-8">
+            <DocHead title="Contacts on file" refText="Directors" />
+            <ul className="mt-2 divide-y divide-rule">
               {directors.map((d) => (
-                <li key={d.id} className="py-6 first:pt-0 last:pb-0">
-                  <p className="text-lg font-semibold text-ink">{d.name}</p>
-                  <p className="text-sm text-mute">{d.role}</p>
+                <li key={d.id} className="py-6 last:pb-0">
+                  <p className="font-display text-3xl text-ink">{d.name}</p>
+                  <p className="field-label mt-1">{d.role}</p>
                   <a href={telHref(d.phone)} className="mt-4 flex items-center gap-3 text-ink-soft hover:text-ink">
-                    <Phone aria-hidden size={18} strokeWidth={1.75} className="text-ember-ink" />
+                    <Phone aria-hidden size={18} strokeWidth={1.75} className="text-stamp-ink" />
                     <span className="tabular">{d.phone}</span>
                   </a>
                   <a
                     href={`mailto:${d.email}`}
                     className="mt-2 flex items-center gap-3 text-[0.95rem] text-ink-soft [overflow-wrap:anywhere] hover:text-ink"
                   >
-                    <Mail aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-ember-ink" />
+                    <Mail aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-stamp-ink" />
                     {d.email}
                   </a>
                 </li>
@@ -194,10 +192,10 @@ export default function Contact() {
             </ul>
           </div>
 
-          <div className="self-start rounded-xl bg-white p-6 ring-1 ring-line sm:p-8">
-            <h2 className="font-display text-4xl text-ink">Our office</h2>
+          <div className="sheet relative p-6 sm:p-8">
+            <DocHead title="Office address" refText="Kollupitiya" />
             <address className="mt-5 flex gap-3 not-italic text-ink-soft">
-              <MapPin aria-hidden size={18} strokeWidth={1.75} className="mt-1 shrink-0 text-ember-ink" />
+              <MapPin aria-hidden size={18} strokeWidth={1.75} className="mt-1 shrink-0 text-stamp-ink" />
               <span>
                 {company.legalName}
                 {company.address.lines.map((l) => (
@@ -208,12 +206,21 @@ export default function Contact() {
                 <span className="block">{company.address.countryName}</span>
               </span>
             </address>
+            <Stamp
+              top="Destination"
+              bottom="Sri Lanka"
+              center="Colombo"
+              sub="Office"
+              rotate={11}
+              size={112}
+              className="absolute -bottom-8 right-6 hidden w-24 sm:block"
+            />
           </div>
         </aside>
       </section>
 
       <section className="container-x pb-20 md:pb-28">
-        <div className="overflow-hidden rounded-xl ring-1 ring-line">
+        <div className="sheet overflow-hidden">
           <iframe
             title="Map showing Elysium's office in Kollupitiya, Colombo"
             src={mapSrc}

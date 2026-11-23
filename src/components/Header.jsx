@@ -51,7 +51,7 @@ function DirectorContact({ person }) {
         aria-label={`Contact ${person.name}, ${person.role}`}
         onClick={() => setOpen((v) => !v)}
         onFocus={() => setOpen(true)}
-        className="grid size-10 place-items-center rounded-full border border-line-strong bg-white text-[0.8rem] font-bold tracking-wide text-ink transition-colors hover:border-ink aria-expanded:border-ember-ink aria-expanded:bg-ember-ink aria-expanded:text-white"
+        className="grid size-10 place-items-center rounded-full border-[1.5px] border-ink font-cond text-[1.05rem] font-semibold tracking-wider text-ink transition-colors hover:bg-ink hover:text-paper aria-expanded:border-stamp-ink aria-expanded:bg-stamp-ink aria-expanded:text-white"
       >
         {person.initials}
       </button>
@@ -63,19 +63,22 @@ function DirectorContact({ person }) {
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <div className="w-72 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-18px_rgba(27,33,36,0.35)]">
-          <p className="font-semibold text-ink">{person.name}</p>
-          <p className="text-sm text-mute">{person.role}, Elysium Global Holding</p>
+        <div className="sheet w-76 p-5">
+          <div className="doc-head !text-[0.95rem]">
+            <span>Contact on file</span>
+            <span className="ref">{person.role}</span>
+          </div>
+          <p className="font-display mt-3 text-2xl text-ink">{person.name}</p>
           <ul className="mt-4 space-y-2 text-sm">
             <li>
               <a href={telHref(person.phone)} className="flex items-center gap-2.5 text-ink-soft hover:text-ink">
-                <Phone aria-hidden size={16} className="text-ember-ink" strokeWidth={1.75} />
+                <Phone aria-hidden size={16} className="text-stamp-ink" strokeWidth={1.75} />
                 <span className="tabular">{person.phone}</span>
               </a>
             </li>
             <li>
               <a href={`mailto:${person.email}`} className="flex items-center gap-2.5 [overflow-wrap:anywhere] text-ink-soft hover:text-ink">
-                <Mail aria-hidden size={16} className="shrink-0 text-ember-ink" strokeWidth={1.75} />
+                <Mail aria-hidden size={16} className="shrink-0 text-stamp-ink" strokeWidth={1.75} />
                 {person.email}
               </a>
             </li>
@@ -87,9 +90,9 @@ function DirectorContact({ person }) {
 }
 
 const linkClass = ({ isActive }) =>
-  `relative whitespace-nowrap py-2 text-[0.95rem] font-medium transition-colors ${
+  `relative whitespace-nowrap py-2 font-cond text-[1.12rem] font-medium tracking-[0.02em] transition-colors ${
     isActive
-      ? "text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-ember"
+      ? "text-ink after:absolute after:inset-x-0 after:-bottom-1 after:h-[3px] after:bg-stamp"
       : "text-ink-soft hover:text-ink"
   }`;
 
@@ -110,7 +113,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line bg-porcelain/90 backdrop-blur-md supports-[backdrop-filter]:bg-porcelain/80">
+      <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/80">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
@@ -136,7 +139,7 @@ export default function Header() {
           {directors.map((d) => (
             <DirectorContact key={d.id} person={d} />
           ))}
-          <Link to="/contact?topic=partnership" className="btn btn-primary ml-2 !min-h-10 whitespace-nowrap !px-5 !py-2 text-sm">
+          <Link to="/contact?topic=partnership" className="btn btn-primary ml-2 !min-h-10 whitespace-nowrap !px-5 !py-2 !text-[1.05rem]">
             Partner with us
           </Link>
         </div>
@@ -158,11 +161,11 @@ export default function Header() {
       <div
         id="mobile-menu"
         hidden={!menuOpen}
-        className="fixed inset-x-0 bottom-0 top-18 z-40 overflow-y-auto border-t border-line bg-porcelain sm:top-20 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-18 z-40 overflow-y-auto border-t border-rule bg-paper sm:top-20 lg:hidden"
       >
         <div className="container-x flex min-h-full flex-col py-6">
           <nav aria-label="Mobile">
-            <ul className="divide-y divide-line border-b border-line">
+            <ul className="divide-y divide-rule border-b border-rule">
               <li>
                 <NavLink to="/" end className="block py-4 font-display text-3xl text-ink">
                   Home
@@ -173,7 +176,7 @@ export default function Header() {
                   <NavLink
                     to={item.to}
                     className={({ isActive }) =>
-                      `block py-4 font-display text-3xl ${isActive ? "text-ember-ink" : "text-ink"}`
+                      `block py-4 font-display text-3xl ${isActive ? "text-stamp-ink" : "text-ink"}`
                     }
                   >
                     {item.label}
@@ -189,11 +192,11 @@ export default function Header() {
                 <p className="font-semibold">{d.name}</p>
                 <p className="text-sm text-mute">{d.role}</p>
                 <a href={telHref(d.phone)} className="mt-2 flex items-center gap-2.5 text-ink-soft">
-                  <Phone aria-hidden size={16} className="text-ember-ink" strokeWidth={1.75} />
+                  <Phone aria-hidden size={16} className="text-stamp-ink" strokeWidth={1.75} />
                   <span className="tabular">{d.phone}</span>
                 </a>
                 <a href={`mailto:${d.email}`} className="mt-1 flex items-center gap-2.5 [overflow-wrap:anywhere] text-ink-soft">
-                  <Mail aria-hidden size={16} className="shrink-0 text-ember-ink" strokeWidth={1.75} />
+                  <Mail aria-hidden size={16} className="shrink-0 text-stamp-ink" strokeWidth={1.75} />
                   {d.email}
                 </a>
               </div>

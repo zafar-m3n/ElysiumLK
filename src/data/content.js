@@ -15,18 +15,18 @@ import tocobo from "@/assets/tocobo.png";
 import anua from "@/assets/anua.png";
 
 export const brands = [
-  { name: "COSRX", logo: cosrx, exclusive: true },
-  { name: "Dose & Co", logo: doseandco, exclusive: true },
-  { name: "LANEIGE", logo: laneige },
-  { name: "Anua", logo: anua },
-  { name: "Isntree", logo: isntree },
-  { name: "Medicube", logo: medicube },
-  { name: "Biodance", logo: biodance },
-  { name: "Torriden", logo: torriden },
-  { name: "Numbuzin", logo: numbuzin },
-  { name: "Some By Mi", logo: somebymi },
-  { name: "Jumiso", logo: jumiso },
-  { name: "Tocobo", logo: tocobo },
+  { name: "COSRX", logo: cosrx, origin: "South Korea", exclusive: true },
+  { name: "Dose & Co", logo: doseandco, origin: "New Zealand", exclusive: true },
+  { name: "LANEIGE", logo: laneige, origin: "South Korea" },
+  { name: "Anua", logo: anua, origin: "South Korea" },
+  { name: "Isntree", logo: isntree, origin: "South Korea" },
+  { name: "Medicube", logo: medicube, origin: "South Korea" },
+  { name: "Biodance", logo: biodance, origin: "South Korea" },
+  { name: "Torriden", logo: torriden, origin: "South Korea" },
+  { name: "Numbuzin", logo: numbuzin, origin: "South Korea" },
+  { name: "Some By Mi", logo: somebymi, origin: "South Korea" },
+  { name: "Jumiso", logo: jumiso, origin: "South Korea" },
+  { name: "Tocobo", logo: tocobo, origin: "South Korea" },
 ];
 
 // How a brand reaches the Sri Lankan market with Elysium. A real sequence.
@@ -50,6 +50,46 @@ export const process = [
   {
     title: "Clinical network",
     body: "Leading Sri Lankan dermatologists and cosmetologists recommend our partner brands to their patients and stock them in their clinics.",
+  },
+];
+
+// The four checkpoints on the home page route.
+export const checkpoints = [
+  {
+    title: "Registered",
+    body: "Every brand and every SKU is registered with the National Medicines Regulatory Authority before it is sold, so customers and clinicians can trust what is on the shelf.",
+    fields: [
+      ["Authority", "NMRA, Sri Lanka"],
+      ["Covers", "Brand and each SKU"],
+    ],
+    stamp: { center: "Registered", sub: "NMRA" },
+  },
+  {
+    title: "Quality checked",
+    body: "Fully compliant quality management systems keep product quality and efficacy consistent from import to shelf.",
+    fields: [
+      ["System", "Quality management (QMS)"],
+      ["Checks", "Quality and efficacy"],
+    ],
+    stamp: { center: "Quality", sub: "QMS checked" },
+  },
+  {
+    title: "Distributed",
+    body: "Our sales team supplies pharmacies, hospitals, skin clinics and retailers across the country through a dependable supply chain.",
+    fields: [
+      ["Coverage", "Nationwide"],
+      ["Supplied to", "Pharmacies, hospitals, clinics"],
+    ],
+    stamp: { center: "Dispatched", sub: "Nationwide" },
+  },
+  {
+    title: "On the shelf",
+    body: "Then we build demand: social media, influencers and SEO alongside print and events, and dermatologists who recommend our brands to their patients.",
+    fields: [
+      ["Sold through", "Pharmacies, clinics, malls, online"],
+      ["Demand from", "Social, events, dermatologists"],
+    ],
+    stamp: { center: "On shelf", sub: "Sri Lanka" },
   },
 ];
 

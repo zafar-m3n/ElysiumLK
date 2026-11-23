@@ -40,13 +40,37 @@ try {
   check("D-NEX gallery switches photo", firstSrc !== newSrc);
   check("no hydration or runtime errors", errors.length === 0, errors.join(" | "));
 
+  // Signature moment: the route draws with scroll and stamps ink when reached
+  await desk.goto(base + "/", { waitUntil: "networkidle" });
+  await desk.waitForTimeout(300);
+  const state = () =>
+    desk.evaluate(() => ({
+      route: Number(getComputedStyle(document.querySelector('[aria-labelledby="journey-title"]')).getPropertyValue("--route")),
+      inked: document.querySelectorAll('[aria-labelledby="journey-title"] .stamp[data-state="inked"]').length,
+    }));
+  const atTop = await state();
+  check("route starts undrawn with stamps waiting", atTop.route < 0.05 && atTop.inked === 0, JSON.stringify(atTop));
+  await desk.evaluate(() => document.querySelectorAll('[aria-labelledby="journey-title"] ol > li')[1].scrollIntoView({ block: "center" }));
+  await desk.waitForTimeout(400);
+  const mid = await state();
+  check("route part-drawn mid-way with some stamps inked", mid.route > 0.1 && mid.route < 0.9 && mid.inked >= 1 && mid.inked < 4, JSON.stringify(mid));
+  await desk.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await desk.waitForTimeout(400);
+  const end = await state();
+  check("route fully drawn and all stamps inked at the end", end.route === 1 && end.inked === 4, JSON.stringify(end));
+  const reduced = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+  await reduced.goto(base + "/", { waitUntil: "networkidle" });
+  const rm = await reduced.evaluate(() => document.querySelectorAll('.stamp[data-state="inked"]').length);
+  check("with reduced motion, stamps are shown inked straight away", rm >= 4, String(rm));
+  await reduced.close();
+
   // Head tags on a pre-rendered page (what WhatsApp/Facebook/LinkedIn read)
   const html = await (await fetch(base + "/products/d-nex-vitamin-d3-k2")).text();
   const og = (p) => html.match(new RegExp(`property="${p}" content="([^"]+)"`))?.[1];
   check("D-NEX page has its own og:title", og("og:title")?.startsWith("D-NEX Vitamin D3"), og("og:title"));
   check("D-NEX page has its own og:image", og("og:image")?.endsWith("/og/d-nex.jpg"), og("og:image"));
   check("D-NEX page has Product structured data", html.includes('"@type":"Product"'));
-  check("page HTML contains rendered content (not empty shell)", html.includes("Product details"));
+  check("page HTML contains rendered content (not empty shell)", html.includes("Supplement Facts"));
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
   check("sitemap lists 8 pages", (sitemap.match(/<loc>/g) || []).length === 8);
 

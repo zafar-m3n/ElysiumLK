@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
+import { StampDefs } from "./Stamp";
 import { findRoute } from "@/data/seo";
 
 // Keeps the document head in step with client-side navigation.
@@ -34,6 +35,7 @@ export default function Layout() {
 
   return (
     <>
+      <StampDefs />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
         <Outlet />
