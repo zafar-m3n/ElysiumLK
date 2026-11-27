@@ -83,6 +83,27 @@ try {
   check("with reduced motion, the cube is shown assembled", rf === "1", rf);
   await reduced.close();
 
+  // Navbar: Company dropdown and the own-brands column
+  await desk.goto(base + "/", { waitUntil: "networkidle" });
+  await desk.mouse.move(0, 400);
+  await desk.getByRole("navigation", { name: "Main" }).getByRole("button", { name: /Company/ }).hover();
+  await desk.waitForTimeout(300);
+  check("Company menu lists About, Divisions and COSRX story", await desk.getByRole("group", { name: "Company pages" }).getByRole("link", { name: /COSRX story/ }).isVisible());
+  await desk.getByRole("group", { name: "Company pages" }).getByRole("link", { name: /Divisions/ }).click();
+  await desk.waitForURL("**/divisions");
+  await desk.waitForTimeout(500);
+  check("Company menu navigates and closes", !(await desk.getByRole("group", { name: "Company pages" }).isVisible()));
+  await desk.getByRole("button", { name: "Show all brands" }).click();
+  const ownBrandLinks = await desk.locator("header").getByRole("link", { name: /D-NEX|Apex/ }).count();
+  check("brands panel lists our own brands (D-NEX and Apex)", ownBrandLinks >= 2, String(ownBrandLinks));
+  await desk.keyboard.press("Escape");
+
+  // Apex page: scent picker swaps the details
+  await desk.goto(base + "/products/apex", { waitUntil: "networkidle" });
+  await desk.getByRole("button", { name: /SCENT 2 NAME/ }).click();
+  const shown = await desk.locator("#scents h3").first().textContent();
+  check("Apex scent picker shows the chosen scent", shown.includes("SCENT 2"), shown);
+
   // Head tags on a pre-rendered page (what WhatsApp/Facebook/LinkedIn read)
   const html = await (await fetch(base + "/products/d-nex-vitamin-d3-k2")).text();
   const og = (p) => html.match(new RegExp(`property="${p}" content="([^"]+)"`))?.[1];
@@ -91,7 +112,7 @@ try {
   check("D-NEX page has Product structured data", html.includes('"@type":"Product"'));
   check("page HTML contains rendered content (not empty shell)", html.includes("Product details"));
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-  check("sitemap lists 8 pages", (sitemap.match(/<loc>/g) || []).length === 8);
+  check("sitemap lists 9 pages", (sitemap.match(/<loc>/g) || []).length === 9);
   const brandsRes = await fetch(base + "/brands", { redirect: "manual" });
   const brandsHtml = await brandsRes.text();
   check("/brands is its own page again (no redirect)", brandsRes.status === 200 && brandsHtml.includes("International brands"), String(brandsRes.status));
@@ -108,6 +129,8 @@ try {
   await phone.locator("#site-menu").waitFor({ state: "hidden", timeout: 3000 }).catch(() => {});
   check("mobile menu closes after navigating", !(await phone.locator("#site-menu").isVisible()));
 
+  await phone.goto(base + "/contact?topic=apex-trade", { waitUntil: "networkidle" });
+  check("Stock Apex pre-fills the contact form", (await phone.locator("#message").inputValue()).includes("stock Apex"));
   await phone.goto(base + "/contact?topic=d-nex", { waitUntil: "networkidle" });
   const msg = await phone.locator("#message").inputValue();
   check("D-NEX enquiry link pre-fills the message", msg.includes("D-NEX"));

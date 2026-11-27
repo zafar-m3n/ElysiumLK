@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { company, directors, nav, telHref } from "@/data/site";
+import { ownBrands } from "@/data/content";
 import { FACES } from "./cube-geometry";
 import { EmailText } from "@/components/EmailText";
 
@@ -45,7 +46,14 @@ export default function Footer() {
               {nav.map((item) => (
                 <li key={item.to}>
                   <Link to={item.to} className="hover:text-white">
-                    {item.label === "D-NEX" ? "D-NEX Vitamin D3 & K2" : item.label}
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              {ownBrands.map((b) => (
+                <li key={b.id}>
+                  <Link to={b.to} className="hover:text-white">
+                    {b.name} {b.product}
                   </Link>
                 </li>
               ))}

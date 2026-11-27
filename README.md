@@ -21,6 +21,16 @@ React 19 + Vite + Tailwind CSS v4, with React Router. Every page is pre-rendered
 - `src/pages/`: one file per page; `src/components/`: header, footer and shared blocks
 - `src/index.css`: design tokens (colours, type, spacing) and base styles
 
+## Own brands
+
+Each own brand is built the same way: an entry in `ownBrands` and a facts object in `src/data/content.js`, a page in `src/pages/`, a route in `src/App.jsx` and an entry in `src/data/seo.js`.
+
+**Apex** (`/products/apex`) is a template waiting for the real product details. Every value to replace is written in square brackets, e.g. `[SCENT 1 NAME]`. Search the code for `[` or `PLACEHOLDER` to find them all. They're in:
+- `src/data/content.js`: the Apex `ownBrands` entry and the `apex` object (scents, notes, benefits, how to use, FAQs, specs)
+- `src/pages/Apex.jsx`: the slogan, introduction and gallery heading
+- `src/data/seo.js`: title, description and scent names
+- `src/assets/apex/*-placeholder.svg`: the stand-in photos. The comment in each file gives the photo size needed.
+
 ## Images
 
 Originals live in `src/assets/images/` (e.g. `home-hero.webp`). `scripts/images.mjs` creates the responsive sizes in `public/img/` and the 1200×630 link-preview images in `public/og/`. It skips files that already exist; to replace a photo, overwrite the original and run `node scripts/images.mjs --force`.

@@ -5,6 +5,9 @@
 import { company, directors } from "./site.js";
 
 // Plain list of partner brand names (kept here so this file stays free of image imports).
+// PLACEHOLDER: replace with the real Apex scent names.
+const apexScentNames = ["[SCENT 1 NAME]", "[SCENT 2 NAME]", "[SCENT 3 NAME]"];
+
 const brandNames = ["COSRX", "Dose & Co", "LANEIGE", "Anua", "Isntree", "Medicube", "Biodance", "Torriden", "Numbuzin", "Some By Mi", "Jumiso", "Tocobo"];
 
 export const routes = [
@@ -41,6 +44,18 @@ export const routes = [
     imageAlt: "D-NEX Vitamin D3 and K2 supplement bottle and box",
     ogType: "product",
     priority: "0.9",
+  },
+  {
+    // PLACEHOLDER wording: update with the real product line and slogan before launch.
+    path: "/products/apex",
+    title: "Apex [PRODUCT LINE] for Men | Sri Lanka | Elysium",
+    description:
+      "Apex [PRODUCT LINE] by Elysium Global Holding: [one sentence about the range and its scents]. Available in Sri Lanka.",
+    keywords: "Apex, Apex [PRODUCT LINE], men's grooming Sri Lanka, body spray Sri Lanka, Elysium Global Holding",
+    image: "/og/apex.jpg",
+    imageAlt: "Apex logo",
+    ogType: "product",
+    priority: "0.8",
   },
   {
     path: "/services",
@@ -167,11 +182,24 @@ export function structuredData(route, site) {
     });
   }
 
+  if (route.path === "/products/apex") {
+    for (const scent of apexScentNames) {
+      graph.push({
+        "@type": "Product",
+        name: `Apex ${scent}`,
+        url: `${site}/products/apex`,
+        brand: { "@type": "Brand", name: "Apex" },
+        manufacturer: { "@id": `${site}/#organization` },
+        category: "Men's grooming",
+      });
+    }
+  }
+
   if (route.path === "/brands") {
     graph.push({
       "@type": "ItemList",
       name: "Brands distributed by Elysium Global Holding in Sri Lanka",
-      itemListElement: [...brandNames, "D-NEX"].map((name, i) => ({
+      itemListElement: [...brandNames, "D-NEX", "Apex"].map((name, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: { "@type": "Brand", name },

@@ -14,6 +14,10 @@ import biodance from "@/assets/biodance.png";
 import tocobo from "@/assets/tocobo.png";
 import anua from "@/assets/anua.png";
 import dnexBoxBottle from "@/assets/dnex-vitamin-d3-k2-box-bottle.webp";
+import dnexBottle from "@/assets/dnex-vitamin-d3-k2-bottle.webp";
+// PLACEHOLDER images for Apex: replace with real photos (see the notes inside each file).
+import apexCan from "@/assets/apex/can-placeholder.svg";
+import apexLifestyle from "@/assets/apex/lifestyle-placeholder.svg";
 
 export const brands = [
   { id: "cosrx", name: "COSRX", logo: cosrx, origin: "South Korea", exclusive: true },
@@ -39,6 +43,10 @@ export const ownBrands = [
     to: "/products/d-nex-vitamin-d3-k2",
     image: dnexBoxBottle,
     imageAlt: "D-NEX Vitamin D3 and K2 box and bottle",
+    // Navbar brands panel card
+    thumb: dnexBottle,
+    panelColour: "var(--color-ember)",
+    panelNote: "Daily supplement",
     summary:
       "A daily dietary supplement made by Elysium for Sri Lanka. Each capsule combines Vitamin D3 with Vitamin K2 to support bone health and cardiovascular wellness.",
     facts: [
@@ -47,6 +55,25 @@ export const ownBrands = [
       ["Capsules", "120"],
     ],
     enquire: "/contact?topic=d-nex",
+  },
+  {
+    id: "apex",
+    name: "Apex",
+    product: "[PRODUCT LINE]", // PLACEHOLDER, e.g. "Body Spray"
+    to: "/products/apex",
+    image: apexCan,
+    imageAlt: "[Apex product photo: describe the photo]", // PLACEHOLDER
+    summary: "[One or two sentences introducing Apex: who it is for and what makes it different.]", // PLACEHOLDER
+    facts: [
+      ["Scents", "[3]"], // PLACEHOLDER
+      ["Size", "[150 ml]"], // PLACEHOLDER
+      ["Format", "[Spray]"], // PLACEHOLDER
+    ],
+    enquire: "/contact?topic=apex",
+    // Navbar brands panel card
+    thumb: apexCan,
+    panelColour: "#24272c",
+    panelNote: "[Short descriptor, e.g. Men's grooming]", // PLACEHOLDER
   },
 ];
 
@@ -236,5 +263,70 @@ export const dnex = {
     ["Type", "Dietary supplement, non-GMO"],
     ["Brand owner", "Elysium Global Holding"],
     ["Available in", "Sri Lanka"],
+  ],
+};
+
+// Apex: Elysium's men's grooming brand. Every "[...]" value is a PLACEHOLDER
+// to be replaced with the real product details before launch.
+export const apex = {
+  colours: { lime: "#b2d569", charcoal: "#434343" }, // from the Apex logo
+  scents: [
+    {
+      id: "scent-1",
+      name: "[SCENT 1 NAME]",
+      personality: "[One-line personality, e.g. for the confident leader]",
+      colour: "#b2d569", // PLACEHOLDER accent colour for this scent
+      image: apexCan,
+      description: "[Two or three sentences describing how scent 1 smells and when to wear it.]",
+      notes: { top: ["[top note]", "[top note]"], heart: ["[heart note]", "[heart note]"], base: ["[base note]", "[base note]"] },
+    },
+    {
+      id: "scent-2",
+      name: "[SCENT 2 NAME]",
+      personality: "[One-line personality]",
+      colour: "#7fc3d9", // PLACEHOLDER
+      image: apexCan,
+      description: "[Two or three sentences describing how scent 2 smells and when to wear it.]",
+      notes: { top: ["[top note]", "[top note]"], heart: ["[heart note]", "[heart note]"], base: ["[base note]", "[base note]"] },
+    },
+    {
+      id: "scent-3",
+      name: "[SCENT 3 NAME]",
+      personality: "[One-line personality]",
+      colour: "#e8a45b", // PLACEHOLDER
+      image: apexCan,
+      description: "[Two or three sentences describing how scent 3 smells and when to wear it.]",
+      notes: { top: ["[top note]", "[top note]"], heart: ["[heart note]", "[heart note]"], base: ["[base note]", "[base note]"] },
+    },
+  ],
+  size: "[150 ml]", // PLACEHOLDER
+  benefits: ["[Benefit, e.g. long-lasting]", "[Benefit]", "[Benefit]", "[Benefit]"], // PLACEHOLDER
+  howToUse: [
+    { title: "[Step 1]", body: "[e.g. Shake well before use.]" },
+    { title: "[Step 2]", body: "[e.g. Hold the can 15 cm from your body.]" },
+    { title: "[Step 3]", body: "[e.g. Spray in short bursts and let it dry.]" },
+    { title: "[Step 4]", body: "[e.g. Reapply after workouts or as needed.]" },
+  ], // PLACEHOLDER
+  gallery: [
+    { src: apexLifestyle, alt: "[Lifestyle photo 1: describe it]" },
+    { src: apexLifestyle, alt: "[Lifestyle photo 2: describe it]" },
+    { src: apexLifestyle, alt: "[Lifestyle photo 3: describe it]" },
+  ], // PLACEHOLDER
+  ingredients: "[Full ingredient list, exactly as printed on the can.]", // PLACEHOLDER
+  claims: ["[e.g. No parabens]", "[e.g. Dermatologically tested]"], // PLACEHOLDER: only claims that are true and approved
+  specs: [
+    ["Brand", "Apex"],
+    ["Product", "[PRODUCT LINE]"],
+    ["Scents", "[3]"],
+    ["Size", "[150 ml]"],
+    ["Format", "[Spray]"],
+    ["Brand owner", "Elysium Global Holding"],
+    ["Available in", "Sri Lanka"],
+  ],
+  faqs: [
+    { q: "[Question 1, e.g. How long does the scent last?]", a: "[Answer 1]" },
+    { q: "[Question 2, e.g. Is it safe for sensitive skin?]", a: "[Answer 2]" },
+    { q: "[Question 3, e.g. Which scent should I choose?]", a: "[Answer 3]" },
+    { q: "[Question 4, e.g. Where can I buy Apex?]", a: "[Answer 4]" },
   ],
 };

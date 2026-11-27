@@ -36,19 +36,27 @@ export const directors = [
 
 export const telHref = (phone) => `tel:${phone.replace(/[^+\d]/g, "")}`;
 
-export const navLeft = [
+// Main navigation. Own brands are listed in the Brands panel (from `ownBrands`),
+// so adding a brand never adds an item to the bar.
+export const companyLinks = [
+  { to: "/about", label: "About", note: "Our story, values and directors" },
+  { to: "/divisions", label: "Divisions", note: "The family group's companies" },
+  { to: "/cosrx-success-story", label: "COSRX story", note: "How we built a leading brand" },
+];
+
+export const mainNav = [
   { to: "/brands", label: "Brands", panel: "brands" },
-  { to: "/products/d-nex-vitamin-d3-k2", label: "D-NEX" },
   { to: "/services", label: "Services" },
+  { label: "Company", children: companyLinks },
 ];
 
-export const navRight = [
-  { to: "/cosrx-success-story", label: "COSRX story" },
-  { to: "/divisions", label: "Divisions" },
-  { to: "/about", label: "About" },
+// Flat list for the footer and the phone menu.
+export const nav = [
+  { to: "/brands", label: "Brands" },
+  { to: "/services", label: "Services" },
+  ...companyLinks.map(({ to, label }) => ({ to, label })),
+  { to: "/contact", label: "Contact" },
 ];
-
-export const nav = [...navLeft, ...navRight, { to: "/contact", label: "Contact" }];
 
 export const cosrxSocials = [
   { label: "Instagram", handle: "@cosrx_srilanka", href: "https://instagram.com/cosrx_srilanka", icon: "instagram" },

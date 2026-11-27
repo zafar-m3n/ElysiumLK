@@ -48,7 +48,7 @@ export default function Brands() {
     <>
       <PageOpening
         title="Our brands"
-        lead={`Twelve international skincare brands, registered, distributed and marketed in Sri Lanka by Elysium, and our own D-NEX supplements. ${exclusive.join(" and ")} are exclusive to us.`}
+        lead={`Twelve international skincare brands, registered, distributed and marketed in Sri Lanka by Elysium, and our own brands, ${ownBrands.map((b) => b.name).join(" and ")}. ${exclusive.join(" and ")} are exclusive to us.`}
         image="kbeauty-products"
         alt="Skincare tubes, bottles and jars on an orange background"
         position="40% 50%"

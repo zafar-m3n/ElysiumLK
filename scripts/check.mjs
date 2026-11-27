@@ -30,6 +30,7 @@ const pages = [
   "/",
   "/brands",
   "/products/d-nex-vitamin-d3-k2",
+  "/products/apex",
   "/services",
   "/cosrx-success-story",
   "/divisions",

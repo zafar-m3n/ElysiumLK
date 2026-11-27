@@ -13,6 +13,14 @@ const topics = {
     subject: "D-NEX Vitamin D3 & K2 enquiry",
     message: "Hello, I'd like to know more about D-NEX Vitamin D3 & K2.\n",
   },
+  apex: {
+    subject: "Apex enquiry",
+    message: "Hello, I'd like to know more about Apex.\n",
+  },
+  "apex-trade": {
+    subject: "Apex trade enquiry",
+    message: "Hello, I'd like to stock Apex.\n\nShop or pharmacy name: \nLocation: \n",
+  },
   "d-nex-trade": {
     subject: "D-NEX Vitamin D3 & K2 trade enquiry",
     message: "Hello, I'd like to stock D-NEX Vitamin D3 & K2.\n\nPharmacy or clinic name: \nLocation: \n",
