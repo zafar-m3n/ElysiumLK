@@ -20,12 +20,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/brands",
-      "destination": "/#brands",
-      "permanent": true
-    }
   ]
 }

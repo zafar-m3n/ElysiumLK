@@ -37,7 +37,7 @@ export const directors = [
 export const telHref = (phone) => `tel:${phone.replace(/[^+\d]/g, "")}`;
 
 export const navLeft = [
-  { to: "/#brands", label: "Brands", panel: "brands" },
+  { to: "/brands", label: "Brands", panel: "brands" },
   { to: "/products/d-nex-vitamin-d3-k2", label: "D-NEX" },
   { to: "/services", label: "Services" },
 ];

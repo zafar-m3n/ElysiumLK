@@ -131,7 +131,7 @@ function BrandsPanel({ open, id, onClose }) {
         <div className="col-span-3">
           <p className="text-3xl font-semibold tracking-tight text-ink">Our brands</p>
           <p className="mt-3 text-ink-soft">Twelve international skincare brands, two of them exclusive to Elysium in Sri Lanka.</p>
-          <Link to="/#brands" onClick={onClose} className="link mt-5 inline-block">
+          <Link to="/brands" onClick={onClose} className="link mt-5 inline-block">
             See all brands
           </Link>
         </div>
@@ -139,7 +139,7 @@ function BrandsPanel({ open, id, onClose }) {
           {brands.map((b) => (
             <li key={b.name}>
               <Link
-                to="/#brands"
+                to={`/brands#${b.id}`}
                 onClick={onClose}
                 className="relative grid h-20 place-items-center rounded-lg bg-white px-3 ring-1 ring-line transition-shadow hover:ring-orange"
               >

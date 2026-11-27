@@ -13,20 +13,41 @@ import medicube from "@/assets/medicube.png";
 import biodance from "@/assets/biodance.png";
 import tocobo from "@/assets/tocobo.png";
 import anua from "@/assets/anua.png";
+import dnexBoxBottle from "@/assets/dnex-vitamin-d3-k2-box-bottle.webp";
 
 export const brands = [
-  { name: "COSRX", logo: cosrx, origin: "South Korea", exclusive: true },
-  { name: "Dose & Co", logo: doseandco, origin: "New Zealand", exclusive: true },
-  { name: "LANEIGE", logo: laneige, origin: "South Korea" },
-  { name: "Anua", logo: anua, origin: "South Korea" },
-  { name: "Isntree", logo: isntree, origin: "South Korea" },
-  { name: "Medicube", logo: medicube, origin: "South Korea" },
-  { name: "Biodance", logo: biodance, origin: "South Korea" },
-  { name: "Torriden", logo: torriden, origin: "South Korea" },
-  { name: "Numbuzin", logo: numbuzin, origin: "South Korea" },
-  { name: "Some By Mi", logo: somebymi, origin: "South Korea" },
-  { name: "Jumiso", logo: jumiso, origin: "South Korea" },
-  { name: "Tocobo", logo: tocobo, origin: "South Korea" },
+  { id: "cosrx", name: "COSRX", logo: cosrx, origin: "South Korea", exclusive: true },
+  { id: "dose-and-co", name: "Dose & Co", logo: doseandco, origin: "New Zealand", exclusive: true },
+  { id: "laneige", name: "LANEIGE", logo: laneige, origin: "South Korea" },
+  { id: "anua", name: "Anua", logo: anua, origin: "South Korea" },
+  { id: "isntree", name: "Isntree", logo: isntree, origin: "South Korea" },
+  { id: "medicube", name: "Medicube", logo: medicube, origin: "South Korea" },
+  { id: "biodance", name: "Biodance", logo: biodance, origin: "South Korea" },
+  { id: "torriden", name: "Torriden", logo: torriden, origin: "South Korea" },
+  { id: "numbuzin", name: "Numbuzin", logo: numbuzin, origin: "South Korea" },
+  { id: "some-by-mi", name: "Some By Mi", logo: somebymi, origin: "South Korea" },
+  { id: "jumiso", name: "Jumiso", logo: jumiso, origin: "South Korea" },
+  { id: "tocobo", name: "Tocobo", logo: tocobo, origin: "South Korea" },
+];
+
+// Elysium's own brands. Each one has its own product page.
+export const ownBrands = [
+  {
+    id: "d-nex",
+    name: "D-NEX",
+    product: "Vitamin D3 & K2",
+    to: "/products/d-nex-vitamin-d3-k2",
+    image: dnexBoxBottle,
+    imageAlt: "D-NEX Vitamin D3 and K2 box and bottle",
+    summary:
+      "A daily dietary supplement made by Elysium for Sri Lanka. Each capsule combines Vitamin D3 with Vitamin K2 to support bone health and cardiovascular wellness.",
+    facts: [
+      ["Vitamin D3", "1,000 IU"],
+      ["Vitamin K2", "45 mcg"],
+      ["Capsules", "120"],
+    ],
+    enquire: "/contact?topic=d-nex",
+  },
 ];
 
 // How a brand reaches the Sri Lankan market with Elysium. A real sequence.
@@ -157,7 +178,7 @@ export const divisions = [
     short: "Elysium Global",
     sectorShort: "Beauty & health",
     body: "Importer, distributor and brand builder for international skincare and dermatology brands, and owner of the D-NEX supplement range.",
-    links: [{ label: "Our brands", to: "/#brands" }],
+    links: [{ label: "Our brands", to: "/brands" }],
   },
   {
     sector: "Sanitaryware and hardware",

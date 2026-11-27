@@ -4,6 +4,9 @@
 
 import { company, directors } from "./site.js";
 
+// Plain list of partner brand names (kept here so this file stays free of image imports).
+const brandNames = ["COSRX", "Dose & Co", "LANEIGE", "Anua", "Isntree", "Medicube", "Biodance", "Torriden", "Numbuzin", "Some By Mi", "Jumiso", "Tocobo"];
+
 export const routes = [
   {
     path: "/",
@@ -15,6 +18,17 @@ export const routes = [
     image: "/og/home.jpg",
     imageAlt: "Elysium Global Holding: skincare and health brands in Sri Lanka",
     priority: "1.0",
+  },
+  {
+    path: "/brands",
+    title: "Our Brands | COSRX, LANEIGE, Anua, Dose & Co & D-NEX in Sri Lanka | Elysium",
+    description:
+      "The international skincare brands Elysium distributes in Sri Lanka, including exclusive partnerships with COSRX and Dose & Co, and our own D-NEX Vitamin D3 & K2.",
+    keywords:
+      "COSRX Sri Lanka, LANEIGE Sri Lanka, Anua Sri Lanka, Isntree Sri Lanka, Medicube Sri Lanka, Biodance Sri Lanka, Torriden Sri Lanka, Numbuzin Sri Lanka, Some By Mi Sri Lanka, Jumiso Sri Lanka, Tocobo Sri Lanka, Dose & Co Sri Lanka, D-NEX, Korean skincare Sri Lanka",
+    image: "/og/brands.jpg",
+    imageAlt: "Skincare products from Elysium's partner brands",
+    priority: "0.9",
   },
   {
     path: "/products/d-nex-vitamin-d3-k2",
@@ -150,6 +164,18 @@ export function structuredData(route, site) {
         { "@type": "PropertyValue", name: "Capsule count", value: "120" },
         { "@type": "PropertyValue", name: "Market", value: "Sri Lanka" },
       ],
+    });
+  }
+
+  if (route.path === "/brands") {
+    graph.push({
+      "@type": "ItemList",
+      name: "Brands distributed by Elysium Global Holding in Sri Lanka",
+      itemListElement: [...brandNames, "D-NEX"].map((name, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "Brand", name },
+      })),
     });
   }
 

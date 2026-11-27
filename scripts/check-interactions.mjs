@@ -45,6 +45,16 @@ try {
   await desk.goto(base + "/", { waitUntil: "networkidle" });
   await desk.getByRole("button", { name: "Show all brands" }).click();
   check("brands panel opens from the navbar", await desk.locator("header").getByRole("link", { name: "See all brands" }).isVisible());
+  await desk.locator("header").getByRole("link", { name: "LANEIGE" }).click();
+  await desk.waitForURL("**/brands#laneige");
+  await desk.waitForTimeout(800);
+  const laneige = await desk.evaluate(() => {
+    const r = document.getElementById("laneige").getBoundingClientRect();
+    return { top: Math.round(r.top), targeted: document.getElementById("laneige").dataset.active === "true" };
+  });
+  check("a brand in the navbar panel opens that brand on the Brands page", laneige.targeted && laneige.top >= 0 && laneige.top < 800, JSON.stringify(laneige));
+  await desk.goto(base + "/", { waitUntil: "networkidle" });
+  await desk.getByRole("button", { name: "Show all brands" }).click();
   await desk.keyboard.press("Escape");
   await desk.waitForTimeout(600);
   check("brands panel closes with Escape", !(await desk.locator("header").getByRole("link", { name: "See all brands" }).isVisible()));
@@ -81,9 +91,11 @@ try {
   check("D-NEX page has Product structured data", html.includes('"@type":"Product"'));
   check("page HTML contains rendered content (not empty shell)", html.includes("Product details"));
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-  check("sitemap lists 7 pages", (sitemap.match(/<loc>/g) || []).length === 7);
-  const old = await fetch(base + "/brands", { redirect: "manual" });
-  check("old /brands address redirects to the home brands section", [301, 308].includes(old.status) && old.headers.get("location") === "/#brands", `${old.status} ${old.headers.get("location")}`);
+  check("sitemap lists 8 pages", (sitemap.match(/<loc>/g) || []).length === 8);
+  const brandsRes = await fetch(base + "/brands", { redirect: "manual" });
+  const brandsHtml = await brandsRes.text();
+  check("/brands is its own page again (no redirect)", brandsRes.status === 200 && brandsHtml.includes("International brands"), String(brandsRes.status));
+  check("Brands page lists every brand and D-NEX as text", ["COSRX", "LANEIGE", "Tocobo", "Dose &amp; Co", "D-NEX"].every((n) => brandsHtml.includes(n)));
 
   // Phone: menu, contact form
   const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true });

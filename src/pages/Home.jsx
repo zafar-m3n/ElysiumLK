@@ -26,7 +26,7 @@ function Hero() {
             <Link to="/contact?topic=partnership" className="btn btn-primary">
               Partner with us
             </Link>
-            <Link to="/#brands" className="btn btn-secondary">
+            <Link to="/brands" className="btn btn-secondary">
               See our brands
             </Link>
           </div>
@@ -81,6 +81,9 @@ function Brands() {
           <span aria-hidden className="hex inline-block h-4 w-3.5 bg-orange" />
           Orange rim: exclusive to Elysium in Sri Lanka
         </p>
+        <Link to="/brands" className="btn btn-primary">
+          See all brands
+        </Link>
         <Link to="/contact?topic=partnership" className="link">
           Want your brand here? Talk to us
         </Link>
@@ -208,7 +211,7 @@ export default function Home() {
           {
             title: "We bring brands to Sri Lanka",
             body: "Twelve international skincare and dermatology brands, from COSRX and LANEIGE to Anua and Torriden, registered, distributed and marketed by Elysium.",
-            to: "/#brands",
+            to: "/brands",
             cta: "See our brands",
           },
           {

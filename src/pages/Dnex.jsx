@@ -65,7 +65,7 @@ export default function Dnex() {
             </span>
           </li>
           <li>
-            <Link to="/#brands" className="hover:text-ink">
+            <Link to="/brands" className="hover:text-ink">
               Brands
             </Link>
             <span aria-hidden className="ml-2">
