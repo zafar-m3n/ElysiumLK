@@ -48,6 +48,7 @@ export const mainNav = [
   { to: "/brands", label: "Brands", panel: "brands" },
   { to: "/services", label: "Services" },
   { label: "Company", children: companyLinks },
+  { to: "/contact", label: "Contact" },
 ];
 
 // Flat list for the footer and the phone menu.

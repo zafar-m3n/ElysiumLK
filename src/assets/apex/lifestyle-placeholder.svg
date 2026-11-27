@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Placeholder: Apex lifestyle photo">
   <!-- PLACEHOLDER: replace with a real Apex lifestyle photo (3:2, at least 2400 x 1600 px). -->
-  <rect width="1200" height="800" fill="#24272c"/>
-  <path d="M0 560 L1200 200 L1200 260 L0 620 Z" fill="#b2d569" opacity="0.85"/>
-  <circle cx="600" cy="360" r="70" fill="none" stroke="#5a606a" stroke-width="6"/>
-  <path d="M470 520 Q600 410 730 520" fill="none" stroke="#5a606a" stroke-width="6"/>
-  <text x="600" y="690" text-anchor="middle" font-family="Outfit, sans-serif" font-size="40" font-weight="600" fill="#b2d569" letter-spacing="4">LIFESTYLE PHOTO</text>
-  <text x="600" y="735" text-anchor="middle" font-family="Outfit, sans-serif" font-size="26" fill="#9aa0a8">placeholder</text>
+  <rect width="1200" height="800" fill="#e3e3e0"/>
+  <path d="M0 560 L1200 200 L1200 260 L0 620 Z" fill="#b2d569"/>
+  <circle cx="600" cy="360" r="70" fill="none" stroke="#9aa0a8" stroke-width="6"/>
+  <path d="M470 520 Q600 410 730 520" fill="none" stroke="#9aa0a8" stroke-width="6"/>
+  <text x="600" y="690" text-anchor="middle" font-family="Outfit, sans-serif" font-size="40" font-weight="600" fill="#4d6b12" letter-spacing="4">LIFESTYLE PHOTO</text>
+  <text x="600" y="735" text-anchor="middle" font-family="Outfit, sans-serif" font-size="26" fill="#5b6068">placeholder</text>
 </svg>

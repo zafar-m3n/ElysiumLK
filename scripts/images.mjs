@@ -95,15 +95,15 @@ for (const item of og) {
   made++;
 }
 
-// Apex link preview: the light logo on charcoal with the lime slash.
+// Apex link preview: the logo on white with the lime band (the page's light style).
 {
   const target = out("og/apex.jpg");
   if (force || !existsSync(target)) {
-    const logo = await sharp(src("apex/apex-logo-light.svg"), { density: 300 }).resize({ height: 430 }).png().toBuffer();
+    const logo = await sharp(src("apex/apex-logo.svg"), { density: 300 }).resize({ height: 430 }).png().toBuffer();
     const band = Buffer.from(
       `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><polygon points="0,470 ${W},230 ${W},262 0,510" fill="#b2d569"/></svg>`,
     );
-    await sharp({ create: { width: W, height: H, channels: 3, background: "#1a1c20" } })
+    await sharp({ create: { width: W, height: H, channels: 3, background: "#ffffff" } })
       .composite([{ input: band }, { input: logo, top: 100, left: Math.round((W - 365) / 2) }])
       .jpeg({ quality: 86, mozjpeg: true })
       .toFile(target);

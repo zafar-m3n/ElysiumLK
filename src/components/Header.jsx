@@ -230,15 +230,15 @@ function BrandsPanel({ open, id, onClose }) {
                 <Link
                   to={b.to}
                   onClick={onClose}
-                  className="group grid grid-cols-[4.5rem_1fr] items-center gap-4 rounded-xl p-3 text-white transition-[filter] hover:brightness-110"
-                  style={{ background: b.panelColour }}
+                  className="group grid grid-cols-[4.5rem_1fr] items-center gap-4 rounded-xl p-3 transition-[filter] hover:brightness-105"
+                  style={{ background: b.panelColour, color: b.panelText }}
                 >
-                  <img src={b.thumb} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-md bg-white/10 object-cover" />
+                  <img src={b.thumb} alt="" loading="lazy" className="aspect-[4/5] w-full rounded-md bg-white/20 object-cover" />
                   <span>
                     <span className="block text-lg font-semibold leading-tight">
                       {b.name} {b.product}
                     </span>
-                    <span className="mt-1 block text-sm text-white/85">{b.panelNote}</span>
+                    <span className="mt-1 block text-sm opacity-90">{b.panelNote}</span>
                   </span>
                 </Link>
               </li>

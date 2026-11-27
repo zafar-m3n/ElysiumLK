@@ -46,6 +46,7 @@ export const ownBrands = [
     // Navbar brands panel card
     thumb: dnexBottle,
     panelColour: "var(--color-ember)",
+    panelText: "#ffffff",
     panelNote: "Daily supplement",
     summary:
       "A daily dietary supplement made by Elysium for Sri Lanka. Each capsule combines Vitamin D3 with Vitamin K2 to support bone health and cardiovascular wellness.",
@@ -72,7 +73,8 @@ export const ownBrands = [
     enquire: "/contact?topic=apex",
     // Navbar brands panel card
     thumb: apexCan,
-    panelColour: "#24272c",
+    panelColour: "#b2d569",
+    panelText: "#1a1c20",
     panelNote: "[Short descriptor, e.g. Men's grooming]", // PLACEHOLDER
   },
 ];
@@ -269,7 +271,10 @@ export const dnex = {
 // Apex: Elysium's men's grooming brand. Every "[...]" value is a PLACEHOLDER
 // to be replaced with the real product details before launch.
 export const apex = {
-  colours: { lime: "#b2d569", charcoal: "#434343" }, // from the Apex logo
+  // From the Apex logo. On the Apex page lime replaces Elysium orange as the accent:
+  // lime for fills (buttons, rims, bands), limeInk for lime-coloured text on white,
+  // limeWash for soft tints.
+  colours: { lime: "#b2d569", limeInk: "#4d6b12", limeWash: "#eef5df", charcoal: "#434343" },
   scents: [
     {
       id: "scent-1",

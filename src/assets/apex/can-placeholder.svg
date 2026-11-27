@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Placeholder: Apex product photo">
   <!-- PLACEHOLDER: replace with the real Apex can photo (4:5, at least 1600 x 2000 px). -->
-  <rect width="800" height="1000" fill="#24272c"/>
-  <path d="M0 700 L800 420 L800 470 L0 760 Z" fill="#b2d569" opacity="0.9"/>
-  <rect x="300" y="150" width="200" height="60" rx="18" fill="#3a3e45"/>
-  <rect x="285" y="200" width="230" height="540" rx="40" fill="#121417" stroke="#3a3e45" stroke-width="4"/>
+  <rect width="800" height="1000" fill="#f4f4f2"/>
+  <path d="M0 700 L800 420 L800 470 L0 760 Z" fill="#b2d569"/>
+  <rect x="300" y="150" width="200" height="60" rx="18" fill="#9aa0a8"/>
+  <rect x="285" y="200" width="230" height="540" rx="40" fill="#434343"/>
   <path d="M300 560 L500 470 L500 500 L300 590 Z" fill="#b2d569"/>
   <text x="400" y="420" text-anchor="middle" font-family="Outfit, sans-serif" font-size="46" font-weight="700" fill="#ffffff" letter-spacing="4">APEX</text>
-  <text x="400" y="800" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="600" fill="#b2d569" letter-spacing="3">PRODUCT PHOTO</text>
-  <text x="400" y="836" text-anchor="middle" font-family="Outfit, sans-serif" font-size="22" fill="#9aa0a8">placeholder</text>
+  <text x="400" y="800" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="600" fill="#4d6b12" letter-spacing="3">PRODUCT PHOTO</text>
+  <text x="400" y="836" text-anchor="middle" font-family="Outfit, sans-serif" font-size="22" fill="#5b6068">placeholder</text>
 </svg>
